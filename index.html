@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>PATTU — Kanchipuram silk, in real time</title>
+<meta name="description" content="A saree house page where the silk is real-time cloth, not video. Drag the pallu, watch the zari catch light, choose a silk." />
+<meta name="theme-color" content="#0d0a10" />
+<link rel="stylesheet" href="./src/fonts.css" />
+<link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="wordmark" href="#top" aria-label="PATTU home">PATTU</a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#weave">The Weave</a>
+    <a href="#rack">The Rack</a>
+    <a href="#house">The House</a>
+  </nav>
+  <span class="topbar-note">Kanchipuram silk</span>
+</header>
+
+<main id="top">
+  <!-- SCREEN 1 — the pallu -->
+  <section class="hero" id="hero">
+    <canvas id="cloth" class="hero-canvas" aria-label="A saree pallu of real-time simulated silk. Drag it to move the cloth."></canvas>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <p class="eyebrow">Kanchipuram silk <span class="dot">·</span> Vizag</p>
+      <h1 class="hero-title">Silk that<br /><em>moves</em> like silk.</h1>
+      <p class="hero-sub">A pallu in real time. The cloth bends, the zari catches the light, and nothing here is a video. Drag it, then choose a silk.</p>
+
+      <div class="silk-picker" role="group" aria-label="Choose a silk">
+        <button class="swatch is-on" data-silk="magenta" aria-pressed="true"><span style="--a:#b3236b;--b:#4b1b6e"></span>Magenta shot</button>
+        <button class="swatch" data-silk="oxblood" aria-pressed="false"><span style="--a:#7d1024;--b:#3b0a16"></span>Oxblood</button>
+        <button class="swatch" data-silk="peacock" aria-pressed="false"><span style="--a:#0d5b6b;--b:#08303c"></span>Peacock</button>
+        <button class="swatch" data-silk="kumkum" aria-pressed="false"><span style="--a:#c2452a;--b:#6d1a12"></span>Kumkum</button>
+        <button class="swatch" data-silk="indigo" aria-pressed="false"><span style="--a:#25306e;--b:#0f1436"></span>Indigo</button>
+        <button class="swatch" data-silk="sandal" aria-pressed="false"><span style="--a:#b98b52;--b:#6f4a26"></span>Sandal</button>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <span class="drag-hint"><i></i>Drag the silk</span>
+      <span class="silk-name" id="silkName">Magenta shot · zari border</span>
+      <span class="scroll-hint">Scroll</span>
+    </div>
+  </section>
+
+  <!-- SCREEN 2 — the weave -->
+  <section class="weave" id="weave">
+    <div class="weave-stage">
+      <canvas id="weaveCanvas" aria-label="A close view of the weave: warp and weft threads with a zari band."></canvas>
+      <div class="weave-vignette" aria-hidden="true"></div>
+    </div>
+    <div class="weave-copy">
+      <p class="label">The weave</p>
+      <h2>Three-ply silk.<br />Zari that is silver, then gold.</h2>
+      <p class="lede">Kanchipuram silk is twisted from three plies, which is why the cloth keeps its fall after years of wearing. The border is woven with zari: silver thread wound round a silk core and dipped in gold, so the light moves along the border before it moves along the body.</p>
+      <dl class="facts">
+        <div><dt>Body</dt><dd>Three-ply mulberry silk, dyed before it goes on the loom.</dd></div>
+        <div><dt>Border</dt><dd>Zari on a separate shuttle, woven with the body, never stitched on.</dd></div>
+        <div><dt>Fall</dt><dd>Weight in the border is what makes the pallu hang straight.</dd></div>
+      </dl>
+      <p class="scroll-note">Scroll to move through the weave</p>
+    </div>
+  </section>
+
+  <!-- SCREEN 3 — the rack -->
+  <section class="rack" id="rack">
+    <div class="rack-head">
+      <p class="label">The rack</p>
+      <h2>Six silks, for now.</h2>
+      <p class="lede">Each one is drawn from the same cloth engine as the hero: a shot silk ground, a zari border and a small butta motif. Drag the rail sideways.</p>
+    </div>
+    <div class="rail-wrap">
+      <div class="rail" id="rail" tabindex="0" aria-label="Sarees on the rack. Drag or use the arrow keys."></div>
+      <div class="rail-fade rail-fade-l" aria-hidden="true"></div>
+      <div class="rail-fade rail-fade-r" aria-hidden="true"></div>
+    </div>
+    <p class="rack-note">Photography, prices and stock are placeholders in this preview build.</p>
+  </section>
+
+  <!-- SCREEN 4 — the house -->
+  <section class="house" id="house">
+    <div class="house-inner">
+      <p class="label">The house</p>
+      <h2>A saree house, opening soon.</h2>
+      <p class="lede">This page is the first build: the cloth, the weave and the rack. The shop, the real photographs and the prices come next.</p>
+      <div class="house-rows">
+        <div><span>Where</span><p>Vizag, Andhra Pradesh</p></div>
+        <div><span>Enquiries</span><p>Contact details to be added</p></div>
+        <div><span>Built with</span><p>Real-time cloth, drawn in the browser. No video, no watermark.</p></div>
+      </div>
+    </div>
+    <footer class="foot">
+      <span class="wordmark small">PATTU</span>
+      <span>Preview build. Brand name, photography, prices and contact details are placeholders.</span>
+    </footer>
+  </section>
+</main>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
