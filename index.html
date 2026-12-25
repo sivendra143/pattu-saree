@@ -6,7 +6,9 @@
 <title>PATTU — Kanchipuram silk, in real time</title>
 <meta name="description" content="A saree house page where the silk is real-time cloth, not video. Drag the pallu, watch the zari catch light, choose a silk." />
 <meta name="theme-color" content="#0d0a10" />
-<link rel="stylesheet" href="./src/fonts.css" />
+<link rel="preload" as="image" href="./assets/hero-shop.jpg" imagesrcset="./assets/hero-shop-900.jpg 900w, ./assets/hero-shop.jpg 1600w" imagesizes="100vw" />
+<link rel="stylesheet" href="./fonts/inter-tight/fonts.css" />
+<link rel="stylesheet" href="./src/tokens.css" />
 <link rel="stylesheet" href="./src/style.css" />
 </head>
 <body>
@@ -57,12 +59,12 @@
   <!-- SCREEN 1 — the hero -->
   <section class="hero" id="hero">
     <div class="hero-media">
-      <img src="./assets/hero-silk.jpg" alt="Close view of Kanchipuram silk: a shot-silk ground with gold butta, drawn in the browser." />
+      <img id="hero-img" src="./assets/hero-shop.jpg" alt="A Kanchipuram silk shop: shelves stacked with folded sarees and bolts of colour, a lit aisle running back into the store." fetchpriority="high" decoding="async" />
     </div>
     <div class="hero-veil" aria-hidden="true"></div>
 
     <div class="hero-body">
-      <p class="tag"><span class="tag-dot" aria-hidden="true"></span>Kanchipuram &middot; Pure zari &middot; Handwoven silk</p>
+      <p class="tag"><span class="tag-dot" aria-hidden="true"></span><span>Kanchipuram</span><span class="sep">&middot;</span><span>Pure zari</span><span class="sep tag-long">&middot;</span><span class="tag-long">Handwoven silk</span></p>
       <h1>Woven in Kanchipuram.</h1>
       <p class="hero-lede">Three-ply silk, pure zari, and a pallu that falls straight. Heritage colour, woven on temple looms and finished by hand.</p>
       <div class="hero-cta">
@@ -98,18 +100,19 @@
     <div class="weave-stage">
       <canvas id="weaveCanvas" aria-label="A close view of the weave: warp and weft threads with a zari band."></canvas>
       <div class="weave-vignette" aria-hidden="true"></div>
-    </div>
-    <div class="weave-copy">
-      <p class="label">The weave</p>
-      <h2>Three-ply silk.<br />Zari that is silver, then gold.</h2>
-      <p class="lede">Kanchipuram silk is twisted from three plies, which is why the cloth keeps its fall after years of wearing. The border is woven with zari: silver thread wound round a silk core and dipped in gold, so the light moves along the border before it moves along the body.</p>
-      <dl class="facts">
-        <div><dt>Body</dt><dd>Three-ply mulberry silk, dyed before it goes on the loom.</dd></div>
-        <div><dt>Border</dt><dd>Zari on a separate shuttle, woven with the body, never stitched on.</dd></div>
-        <div><dt>Fall</dt><dd>Weight in the border is what makes the pallu hang straight.</dd></div>
-      </dl>
-      <p class="scroll-note">Scroll to move through the weave</p>
-    </div>
+          <div class="weave-copy">
+        <p class="label">The weave</p>
+        <h2>Three-ply silk.<br />Zari that is silver, then gold.</h2>
+        <p class="lede">Kanchipuram silk is twisted from three plies, which is why the cloth keeps its fall after years of wearing. The border is woven with zari: silver thread wound round a silk core and dipped in gold, so the light moves along the border before it moves along the body.</p>
+        <dl class="facts">
+          <div><dt>Body</dt><dd>Three-ply mulberry silk, dyed before it goes on the loom.</dd></div>
+          <div><dt>Border</dt><dd>Zari on a separate shuttle, woven with the body, never stitched on.</dd></div>
+          <div><dt>Fall</dt><dd>Weight in the border is what makes the pallu hang straight.</dd></div>
+        </dl>
+        <p class="scroll-note">Scroll to move through the weave</p>
+      </div>
+</div>
+
   </section>
 
   <!-- SCREEN 3 — the rack -->

@@ -2,9 +2,23 @@
    PATTU — page wiring: the weave close-up, the rack, the interactions.
 --------------------------------------------------------------------------- */
 
+import { HERO } from './config.js';
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+/* ---------------- hero photograph (one config value: src/config.js) ---------------- */
+(function applyHero() {
+  const img = document.getElementById('hero-img');
+  if (!img) return;
+  img.srcset = `${HERO.imageSmall} 900w, ${HERO.image} 1600w`;
+  img.sizes = '100vw';
+  if (img.getAttribute('src') !== HERO.image) img.src = HERO.image;
+  img.alt = HERO.alt;
+  document.documentElement.style.setProperty('--hero-pos', HERO.position);
+  document.documentElement.style.setProperty('--hero-pos-phone', HERO.positionPhone);
+})();
+
 
 /* ---------------- scroll state ---------------- */
 let ticking = false;
@@ -14,6 +28,16 @@ function onScroll() {
   requestAnimationFrame(() => { weaveDraw(); ticking = false; });
 }
 window.addEventListener('scroll', onScroll, { passive: true });
+/* ---------------- nav turns light once the hero is past ---------------- */
+(function navTheme() {
+  const nav = document.querySelector('.site-nav');
+  const hero = document.getElementById('hero');
+  if (!nav || !hero) return;
+  const mark = () => nav.classList.toggle('is-light', window.scrollY > hero.offsetHeight - 90);
+  mark();
+  window.addEventListener('scroll', mark, { passive: true });
+})();
+
 
 /* ---------------- reveals ---------------- */
 $$('.weave-copy > *, .rack-head > *, .house-inner > *, .rack-note').forEach((el) => el.classList.add('rv'));
