@@ -8,10 +8,10 @@
 --------------------------------------------------------------------------- */
 
 export const HERO = {
-  image: './assets/hero-shop.jpg',            // 1600 x 2400
-  imageSmall: './assets/hero-shop-900.jpg',   // 900 x 1350, served to phones
-  position: '46% 46%',                        // desktop focal point  (x y)
-  positionPhone: '52% 42%',                   // phone focal point    (x y)
+  image: './assets/hero-shop.jpg',            // 2400 x 1600, landscape
+  imageSmall: './assets/hero-shop-900.jpg',   // 900 x 1350 portrait, served to phones
+  position: '58% 42%',                        // desktop focal point  (x y)
+  positionPhone: '58% 34%',                   // phone focal point    (x y)
   alt: 'A Kanchipuram silk shop: shelves stacked with folded sarees and bolts of colour, a lit aisle running back into the store.',
   credit: 'Photograph: Pew Nguyen / Pexels (free licence). Placeholder — swap for your own shop photography.'
 };
