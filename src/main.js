@@ -2,7 +2,7 @@
    PATTU — page wiring: the weave close-up, the rack, the interactions.
 --------------------------------------------------------------------------- */
 
-import { HERO } from './config.js';
+import { HERO, MOODS } from './config.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -19,6 +19,22 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   document.documentElement.style.setProperty('--hero-pos-phone', HERO.positionPhone);
 })();
 
+
+
+/* ---------------- six moods: one arch per entry in src/config.js ---------------- */
+(function buildMoods() {
+  const row = document.getElementById('archRow');
+  if (!row) return;
+  row.innerHTML = MOODS.map((m) => `
+    <article class="arch${m.open ? ' is-open' : ''}">
+      <div class="arch-frame"><img src="${m.image}" alt="${m.name} — ${m.note}" loading="lazy" decoding="async" style="object-position:${m.position}" /></div>
+      <div class="arch-cap">
+        <h3>${m.name}</h3>
+        <p>${m.note}</p>
+        <a class="arch-pill" href="#rack">View the mood</a>
+      </div>
+    </article>`).join('');
+})();
 
 /* ---------------- scroll state ---------------- */
 let ticking = false;
