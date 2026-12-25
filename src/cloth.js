@@ -261,7 +261,7 @@ export function createCloth(canvas) {
 
   const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms, side: THREE.DoubleSide });
   const mesh = new THREE.Mesh(geo, mat);
-  mesh.position.x = isSmall ? 0 : 1.15;
+  mesh.position.x = isSmall ? 0 : 2.5;
   mesh.rotation.y = -0.10;
   mesh.rotation.x = 0.03;
   mesh.rotation.z = -0.035;
@@ -437,7 +437,7 @@ export function createCloth(canvas) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // keep the pallu filling the frame on tall and wide screens alike
-    camera.position.z = camera.aspect < 0.8 ? 12.6 : 10.6;
+    camera.position.z = camera.aspect < 0.8 ? 12.6 : 11.3;
     camera.updateProjectionMatrix();
   }
   window.addEventListener('resize', resize);
