@@ -15,7 +15,7 @@ export const HERO = {
   imageSmall: './assets/hero-shop-900.jpg',   // 900 x 1350 portrait, served to phones
   position: '58% 42%',                        // desktop focal point  (x y)
   positionPhone: '58% 34%',                   // phone focal point    (x y)
-  alt: 'Mannequins dressed in silk saris outside a saree shop, with bolts of fabric stacked behind them.',
+  alt: 'Mannequins dressed in saris outside a saree shop, with bolts of fabric stacked behind them.',
   credit: 'Photograph: Pexels 4427652 (Pexels licence, free to use). Placeholder stock, not the shop\'s own photography; the people shown do not endorse the shop.'
 };
 
