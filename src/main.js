@@ -1,5 +1,3 @@
-import { createCloth } from './cloth.js';
-
 /* ---------------------------------------------------------------------------
    PATTU — page wiring: the weave close-up, the rack, the interactions.
 --------------------------------------------------------------------------- */
@@ -8,42 +6,14 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-/* ---------------- hero cloth ---------------- */
-const clothCanvas = $('#cloth');
-const cloth = createCloth(clothCanvas);
-const hero = $('#hero');
-const silkName = $('#silkName');
-
-$$('.swatch').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    $$('.swatch').forEach((b) => { b.classList.remove('is-on'); b.setAttribute('aria-pressed', 'false'); });
-    btn.classList.add('is-on');
-    btn.setAttribute('aria-pressed', 'true');
-    silkName.textContent = cloth.setSilk(btn.dataset.silk);
-  });
-});
-
 /* ---------------- scroll state ---------------- */
-const topbar = $('.topbar');
 let ticking = false;
-
 function onScroll() {
   if (ticking) return;
   ticking = true;
-  requestAnimationFrame(() => {
-    const y = window.scrollY;
-    topbar.classList.toggle('is-solid', y > 40);
-    const h = hero.offsetHeight || 1;
-    cloth.setScroll(clamp(y / h, 0, 1));
-    ticking = false;
-    weaveDraw();
-  });
+  requestAnimationFrame(() => { weaveDraw(); ticking = false; });
 }
 window.addEventListener('scroll', onScroll, { passive: true });
-
-/* pause the simulation when the hero is off screen or the tab is hidden */
-new IntersectionObserver(([e]) => cloth.setRunning(e.isIntersecting), { threshold: 0.01 }).observe(hero);
-document.addEventListener('visibilitychange', () => cloth.setRunning(!document.hidden));
 
 /* ---------------- reveals ---------------- */
 $$('.weave-copy > *, .rack-head > *, .house-inner > *, .rack-note').forEach((el) => el.classList.add('rv'));

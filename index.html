@@ -12,41 +12,84 @@
 <body>
 <div class="grain" aria-hidden="true"></div>
 
-<header class="topbar">
-  <a class="wordmark" href="#top" aria-label="PATTU home">PATTU</a>
-  <nav class="topnav" aria-label="Sections">
-    <a href="#weave">The Weave</a>
-    <a href="#rack">The Rack</a>
-    <a href="#house">The House</a>
-  </nav>
-  <span class="topbar-note">Kanchipuram silk</span>
+
+<header class="site-nav" id="top">
+  <div class="nav-pill">
+    <a class="brand" href="#top" aria-label="PATTU home">
+      <svg class="brand-mark" viewBox="0 0 44 24" aria-hidden="true">
+        <path d="M22 3c2.6 2.2 4.2 4.4 4.2 6.4 0 2.4-1.9 4.3-4.2 4.3s-4.2-1.9-4.2-4.3C17.8 7.4 19.4 5.2 22 3Z"/>
+        <path d="M22 10.5c-3.4-2.6-7-3.4-10.4-2.3 1.2 3.6 3.6 6.1 7.2 7.1-1.6.2-3 .8-4.2 1.8 3.6 1.9 7.4 2 11.4.4l-4-7Z" opacity=".8"/>
+        <path d="M22 10.5c3.4-2.6 7-3.4 10.4-2.3-1.2 3.6-3.6 6.1-7.2 7.1 1.6.2 3 .8 4.2 1.8-3.6 1.9-7.4 2-11.4.4l4-7Z" opacity=".8"/>
+        <path d="M22 17.4c1.9 0 3.4 1.2 4.2 3.2-1.4.9-2.8 1.4-4.2 1.4s-2.8-.5-4.2-1.4c.8-2 2.3-3.2 4.2-3.2Z" opacity=".65"/>
+      </svg>
+      <span class="brand-name">PATTU</span>
+      <span class="brand-sub">Kanchipuram silk</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#top" class="is-on">Home</a>
+      <a href="#look">Try the Look</a>
+      <a href="#pick">Pick a Silk</a>
+      <a href="#rack">The Rack</a>
+      <a href="#muse">The Muse</a>
+      <a href="#bridal">Bridal</a>
+      <a href="#weave">The Weave</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" type="button" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z"/></svg>
+      </button>
+      <button class="icon-btn" type="button" aria-label="Bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 11H7L6 8Z"/><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="btn btn-maroon btn-store" href="#house">Visit the Store
+        <span class="arw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+    </div>
+  </div>
 </header>
 
-<main id="top">
-  <!-- SCREEN 1 — the pallu -->
+<main>
+  <!-- SCREEN 1 — the hero -->
   <section class="hero" id="hero">
-    <canvas id="cloth" class="hero-canvas" aria-label="A saree pallu of real-time simulated silk. Drag it to move the cloth."></canvas>
-    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-media">
+      <img src="./assets/hero-silk.jpg" alt="Close view of Kanchipuram silk: a shot-silk ground with gold butta, drawn in the browser." />
+    </div>
+    <div class="hero-veil" aria-hidden="true"></div>
 
-    <div class="hero-inner">
-      <p class="eyebrow">Kanchipuram silk <span class="dot">·</span> Vizag</p>
-      <h1 class="hero-title">Silk that<br /><em>moves</em> like silk.</h1>
-      <p class="hero-sub">A pallu in real time. The cloth bends, the zari catches the light, and nothing here is a video. Drag it, then choose a silk.</p>
-
-      <div class="silk-picker" role="group" aria-label="Choose a silk">
-        <button class="swatch is-on" data-silk="magenta" aria-pressed="true"><span style="--a:#b3236b;--b:#4b1b6e"></span>Magenta shot</button>
-        <button class="swatch" data-silk="oxblood" aria-pressed="false"><span style="--a:#7d1024;--b:#3b0a16"></span>Oxblood</button>
-        <button class="swatch" data-silk="peacock" aria-pressed="false"><span style="--a:#0d5b6b;--b:#08303c"></span>Peacock</button>
-        <button class="swatch" data-silk="kumkum" aria-pressed="false"><span style="--a:#c2452a;--b:#6d1a12"></span>Kumkum</button>
-        <button class="swatch" data-silk="indigo" aria-pressed="false"><span style="--a:#25306e;--b:#0f1436"></span>Indigo</button>
-        <button class="swatch" data-silk="sandal" aria-pressed="false"><span style="--a:#b98b52;--b:#6f4a26"></span>Sandal</button>
+    <div class="hero-body">
+      <p class="tag"><span class="tag-dot" aria-hidden="true"></span>Kanchipuram &middot; Pure zari &middot; Handwoven silk</p>
+      <h1>Woven in Kanchipuram.</h1>
+      <p class="hero-lede">Three-ply silk, pure zari, and a pallu that falls straight. Heritage colour, woven on temple looms and finished by hand.</p>
+      <div class="hero-cta">
+        <a class="btn btn-maroon" href="#look">Try the Look
+          <span class="arw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="btn btn-ivory" href="#rack">Browse the Rack
+          <span class="arw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
       </div>
     </div>
 
-    <div class="hero-foot">
-      <span class="drag-hint"><i></i>Drag the silk</span>
-      <span class="silk-name" id="silkName">Magenta shot · zari border</span>
-      <span class="scroll-hint">Scroll</span>
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Kanchipuram, one saree at a time</span>
+        <span>Try the Look &middot; styled head to toe</span>
+        <span>Pure zari &middot; silver core, gold face</span>
+        <span>The Rack &middot; the full rail of silks</span>
+        <span>Bridal &middot; for the muhurtham and after</span>
+        <span>The Muse &middot; silk in motion</span>
+        <span>Kanchipuram, one saree at a time</span>
+        <span>Try the Look &middot; styled head to toe</span>
+        <span>Pure zari &middot; silver core, gold face</span>
+        <span>The Rack &middot; the full rail of silks</span>
+        <span>Bridal &middot; for the muhurtham and after</span>
+        <span>The Muse &middot; silk in motion</span>
+      </div>
     </div>
   </section>
 

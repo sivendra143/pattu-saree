@@ -145,7 +145,8 @@ const SILKS = {
   sandal: { a: 0xd9a760, b: 0x6b4622, name: 'Sandal · gold zari border' },
 };
 
-export function createCloth(canvas) {
+export function createCloth(canvas, opts = {}) {
+  const fill = !!opts.fill;
   const isSmall = window.matchMedia('(max-width: 760px)').matches;
   const COLS = isSmall ? 30 : 46;
   const ROWS = isSmall ? 40 : 62;
@@ -261,7 +262,8 @@ export function createCloth(canvas) {
 
   const mat = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms, side: THREE.DoubleSide });
   const mesh = new THREE.Mesh(geo, mat);
-  mesh.position.x = isSmall ? 0 : 2.5;
+  mesh.position.x = isSmall || fill ? 0 : 2.5;
+  if (fill) mesh.scale.setScalar(1.22);
   mesh.rotation.y = -0.10;
   mesh.rotation.x = 0.03;
   mesh.rotation.z = -0.035;
@@ -437,7 +439,7 @@ export function createCloth(canvas) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     // keep the pallu filling the frame on tall and wide screens alike
-    camera.position.z = camera.aspect < 0.8 ? 12.6 : 11.3;
+    camera.position.z = fill ? 6.2 : (camera.aspect < 0.8 ? 12.6 : 11.3);
     camera.updateProjectionMatrix();
   }
   window.addEventListener('resize', resize);
@@ -467,7 +469,7 @@ export function createCloth(canvas) {
 
     // the camera drifts a little as the page is scrolled
     camera.position.y = scrollP * 0.35;
-    camera.lookAt(0, -0.2, 0);
+    camera.lookAt(0, fill ? 1.5 : -0.2, 0);
     renderer.render(scene, camera);
   }
   raf = requestAnimationFrame(frame);
