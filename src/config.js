@@ -25,12 +25,12 @@ export const HERO = {
 --------------------------------------------------------------------------- */
 
 export const MOODS = [
-  { slot: 'mood.1', name: 'Kanchipuram icons', note: 'Three-ply silk · temple border', image: './assets/photography/mood.1.webp', position: '50% 30%', open: true },
-  { slot: 'mood.2', name: 'Zari signatures',   note: 'Gold on rose · heavy pallu',     image: './assets/photography/mood.2.webp', position: '50% 26%', open: false },
-  { slot: 'mood.3', name: 'Banarasi heirlooms',note: 'Kadhwa brocade · silver buta',   image: './assets/photography/mood.3.webp', position: '50% 28%', open: false },
-  { slot: 'mood.4', name: 'Festive radiance',  note: 'Emerald · gold selvedge',        image: './assets/photography/mood.4.webp', position: '52% 24%', open: false },
-  { slot: 'mood.5', name: 'Bridal elan',       note: 'Crimson · real zari',            image: './assets/photography/mood.5.webp',  position: '50% 24%', open: false },
-  { slot: 'mood.6', name: 'Wedding edit',      note: 'Rose silk · fine gold line',     image: './assets/photography/mood.6.webp', position: '50% 26%', open: false }
+  { slot: 'mood.1', name: 'Pale rose', image: './assets/photography/mood.1.webp', position: '50% 30%', open: true },
+  { slot: 'mood.2', name: 'Amber afternoon', image: './assets/photography/mood.2.webp', position: '50% 26%', open: false },
+  { slot: 'mood.3', name: 'Blue against red', image: './assets/photography/mood.3.webp', position: '50% 28%', open: false },
+  { slot: 'mood.4', name: 'Bridal red', image: './assets/photography/mood.4.webp', position: '52% 24%', open: false },
+  { slot: 'mood.5', name: 'Dusty rose', image: './assets/photography/mood.5.webp',  position: '50% 24%', open: false },
+  { slot: 'mood.6', name: 'Gold at dusk', image: './assets/photography/mood.6.webp', position: '50% 26%', open: false }
 ];
 
 // Poster is required. Empty video keeps that slot still.
