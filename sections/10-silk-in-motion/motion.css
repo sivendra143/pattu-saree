@@ -19,7 +19,7 @@
 .motion__btn--pause path{stroke:#fff;fill:#fff}
 
 .motion__row{position:absolute;left:0;right:0;top:42px;bottom:0;z-index:2}
-.reel{position:absolute;top:50%;left:var(--x);width:var(--w);height:var(--h);margin:0;
+.reel{position:absolute;top:50%;left:var(--x);width:calc(var(--w) * .85);height:calc(var(--h) * .85);margin:0;
   transform:translate(-50%,-50%) translateY(var(--dy)) rotate(var(--r));transform-origin:50% 50%}
 .reel__media{position:relative;width:100%;height:100%;border-radius:8px;overflow:hidden;
   background:
