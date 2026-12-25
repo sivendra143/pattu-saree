@@ -485,19 +485,14 @@ a { color: inherit; text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) { .site-nav { transition: none; } }
 @media (max-width: 600px) and (min-height: 700px) {
-  .look { height: 100svh; display: grid; grid-template-rows: auto minmax(125px,1fr) auto auto auto auto; }
+  .look { height: 100svh; display: grid; grid-template-rows: auto minmax(110px,1fr) auto auto auto; }
   .look__head { padding-top: 84px; }
   .look__stage { height: auto; min-height: 0; margin: 0; }
   .look__fig--hero { width: max-content; }
-  .look__side { min-width: 0; padding-top: 12px; }
-  .look__grid { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(124px,41%); overflow-x: auto; padding-bottom: 5px; align-items: stretch; }
-  .look__grid .card { grid-column: auto !important; grid-template-rows: auto 1fr; }
-  .look__grid .card__img { height: min(14svh,124px) !important; }
-  .look__grid .card__meta { padding-top: 6px; }
-  .look__grid .card__add { display: none; }
-  /* Preview-only controls keep their reference styling but no pointer promise. */
-  .look__buy { padding-top: 5px; padding-bottom: 8px; justify-content: center; }
-  .look__buy .look__save { display: none; }
+  .look__side { min-width: 0; padding-top: 10px; }
+
+  .look__buy { padding-top: 4px; padding-bottom: 10px; justify-content: space-between; }
+
   .look__pager { padding: 4px 0 6px; }
 }
 /* Desktop coordinates follow the full-width archive reference. */
@@ -558,5 +553,4 @@ a { color: inherit; text-decoration: none; }
 @keyframes ribbon-loop { to { transform:translateX(-50%); } }
 @media (prefers-reduced-motion:reduce) { :is(.look,.rack,.motion,.bridal) .ticker__track:has(.ticker-set) { animation:none; } }
 
-/* Preview-only controls keep their reference styling but promise no click. */
 .look__arrow[disabled], .look__save[disabled], .bridal__save[disabled], .card__add[disabled] { cursor: default; opacity: 1; }
