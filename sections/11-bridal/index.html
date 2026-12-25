@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bridal Collection — section 11</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+/* The Bridal Collection. Reference: aruvi/screenshots/11-bridal.jpg (1920x1080) */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);-webkit-font-smoothing:antialiased}
+:root{--ticker-h:61px;--pad:40px}
+
+.bridal{position:relative;height:100vh;overflow:hidden;background:#1A1512;color:#F6F1E7}
+.bridal__bg{position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(46% 60% at 52% 58%,rgba(255,196,120,.30),rgba(255,196,120,0) 62%),
+    radial-gradient(30% 40% at 18% 88%,rgba(255,170,90,.22),rgba(255,170,90,0) 70%),
+    radial-gradient(30% 40% at 86% 88%,rgba(255,170,90,.20),rgba(255,170,90,0) 70%),
+    linear-gradient(180deg,#2A201A 0%,#1A1512 46%,#120E0B 100%)}
+.bridal__bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(12,9,7,.82) 0%,rgba(12,9,7,.55) 34%,rgba(12,9,7,.10) 58%,rgba(12,9,7,.62) 100%)}
+
+.bridal__copy{position:absolute;left:var(--pad);top:12.4%;max-width:620px;z-index:3}
+.bridal__eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;font-size:var(--t-eyebrow);font-weight:var(--fw-medium);color:rgba(246,241,231,.8)}
+.bridal__eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+.bridal__h2{margin:0;font-size:clamp(38px,4.9vw,94px);line-height:.98;font-weight:var(--fw-heavy);letter-spacing:-.025em;color:#FBF6EC}
+.bridal__h2 .end{background:linear-gradient(96deg,#E7A7A0 0%,#E6C27A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bridal__lead{margin:38px 0 0;max-width:420px;font-size:var(--t-lead);line-height:1.55;color:rgba(246,241,231,.86)}
+.bridal__lamps{display:flex;align-items:center;gap:10px;margin-top:34px}
+.lamp{width:11px;height:11px;border-radius:50%;background:rgba(246,241,231,.24)}
+.lamp--on{background:var(--gold);box-shadow:0 0 10px rgba(230,194,122,.75)}
+.bridal__count{margin-left:6px;font-size:var(--t-micro);letter-spacing:.02em;color:rgba(246,241,231,.78)}
+
+.bridal__piece{position:absolute;right:var(--pad);top:19%;width:min(420px,34vw);z-index:3}
+.bridal__name{margin:0;font-size:clamp(28px,2.6vw,50px);line-height:1.04;font-weight:var(--fw-heavy);letter-spacing:-.02em;color:#FBF6EC}
+.bridal__meta{margin:14px 0 0;font-size:var(--t-body);color:rgba(246,241,231,.78)}
+.bridal__price{margin:18px 0 0;font-size:clamp(18px,1.5vw,28px);font-weight:var(--fw-semibold);color:#FBF6EC}
+.bridal__buy{display:flex;align-items:center;gap:14px;margin-top:26px}
+.bridal__cta{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 8px 0 24px;border:0;border-radius:var(--r-pill);
+  background:var(--maroon);color:#fff;font-family:inherit;font-size:var(--t-price);font-weight:var(--fw-medium);cursor:pointer}
+.bridal__cta i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-style:normal;font-size:17px}
+.bridal__save{width:46px;height:46px;border-radius:50%;border:1px solid rgba(246,241,231,.35);background:rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer}
+.bridal__save svg{width:18px;height:16px;fill:none;stroke:#F6F1E7;stroke-width:1.3}
+
+.ticker{position:absolute;left:0;right:0;bottom:0;height:var(--ticker-h);background:var(--maroon-deep);color:var(--ticker-ink);display:flex;align-items:center;overflow:hidden;z-index:6}
+.ticker__track{display:flex;gap:30px;white-space:nowrap;font-size:clamp(10px,.72vw,13.5px);font-weight:var(--fw-medium);letter-spacing:.13em;text-transform:uppercase;animation:tick 46s linear infinite;padding-left:100vw}
+.ticker__track span::after{content:"\25C6";margin-left:30px;color:var(--gold);font-size:7px;vertical-align:2px}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker__track{animation:none}}
+
+@media (max-width:900px){
+  :root{--ticker-h:44px;--pad:20px}
+  .bridal{height:auto;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:26px 0 0}
+  .bridal__copy{position:static;padding:0 var(--pad);max-width:none}
+  .bridal__piece{position:static;width:auto;padding:30px var(--pad) 0;margin-top:auto}
+  .bridal__bg{position:absolute;inset:0}
+  .bridal__bg::after{background:linear-gradient(180deg,rgba(12,9,7,.25) 0%,rgba(12,9,7,.55) 46%,rgba(12,9,7,.88) 100%)}
+  .bridal__lead{max-width:none}
+  .ticker{position:relative;margin-top:30px}
+}
+</style>
+</head>
+<body>
+<section class="bridal" id="bridal" aria-label="The Bridal Collection">
+  <span class="bridal__bg" aria-hidden="true" data-img-key="bridal.hero"></span>
+
+  <div class="bridal__copy">
+    <p class="bridal__eyebrow">For the muhurtham, and every vow after</p>
+    <h2 class="bridal__h2">The Bridal<br><span class="end">Collection.</span></h2>
+    <p class="bridal__lead">Seven lamps, one vow. Touch a lamp and the bride steps into its light.</p>
+    <div class="bridal__lamps">
+      <span class="lamp lamp--on"></span><span class="lamp lamp--on"></span><span class="lamp lamp--on"></span><span class="lamp lamp--on"></span><span class="lamp lamp--on"></span><span class="lamp"></span><span class="lamp"></span>
+      <span class="bridal__count">5 of 7 lamps lit</span>
+    </div>
+  </div>
+
+  <div class="bridal__piece">
+    <h3 class="bridal__name">Kumkum<br>Muhurtham Silk</h3>
+    <p class="bridal__meta">Kanjivaram · temple border</p>
+    <p class="bridal__price">Collection preview</p>
+    <div class="bridal__buy">
+      <a class="bridal__cta" href="#house">About the preview <i>↗</i></a>
+      <button class="bridal__save" type="button" aria-label="Save this piece"><svg viewBox="0 0 24 22"><path d="M12 20S2 14 2 7.5A5 5 0 0 1 12 5a5 5 0 0 1 10 2.5C22 14 12 20 12 20z"/></svg></button>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>All sarees · every drape in one endless row</span>
+      <span>Zari · a study in borders and detail</span>
+      <span>The rack · browse the full rail of silks</span>
+      <span>The muse · the drape in motion</span>
+      <span>Bridal · heirloom silks for the day that matters</span>
+    </div>
+  </div>
+</section>
+<script src="../images.js"></script>
+</body>
+</html>

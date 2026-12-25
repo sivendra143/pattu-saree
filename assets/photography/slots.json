@@ -1,0 +1,152 @@
+{
+  "mood.1": {
+    "image": "./assets/photography/mood.1.webp",
+    "width": 615,
+    "height": 1410,
+    "alt": "Pale rose portrait",
+    "source": "https://www.pexels.com/photo/35108820/",
+    "creator": "Milton Das",
+    "licence": "Pexels License",
+    "status": "ready-for-preview"
+  },
+  "mood.2": {
+    "image": "./assets/photography/mood.2.webp",
+    "width": 615,
+    "height": 1410,
+    "alt": "Warm orange traditional drape; origin not established",
+    "source": "https://www.pexels.com/photo/28943474/",
+    "creator": "Manish Jangid",
+    "licence": "Pexels License",
+    "status": "ready-for-preview"
+  },
+  "mood.3": {
+    "image": "./assets/photography/mood.3.webp",
+    "width": 615,
+    "height": 1410,
+    "alt": "Blue portrait with red backdrop; silk not authenticated",
+    "source": "https://www.pexels.com/photo/28517477/",
+    "creator": "aaerux studio",
+    "licence": "Pexels License",
+    "status": "ready-for-preview"
+  },
+  "mood.4": {
+    "image": "./assets/photography/mood.4.webp",
+    "width": 615,
+    "height": 1410,
+    "alt": "Red and gold bridal portrait",
+    "source": "https://www.pexels.com/photo/35963161/",
+    "creator": "Deepak Sharma",
+    "licence": "Pexels License",
+    "status": "ready-for-preview"
+  },
+  "mood.5": {
+    "image": "./assets/photography/mood.5.webp",
+    "width": 615,
+    "height": 1410,
+    "alt": "Dusty rose drape with mixed textile backdrop",
+    "source": "https://www.pexels.com/photo/41243502/",
+    "creator": "Diana Indriany",
+    "licence": "Pexels License",
+    "status": "ready-for-preview"
+  },
+  "mood.6": {
+    "image": "./assets/photography/mood.6.webp",
+    "width": 615,
+    "height": 1410,
+    "alt": "Gold-toned drape and deep red backdrop; origin not established",
+    "source": "https://www.pexels.com/photo/29049336/",
+    "creator": "Clio silks",
+    "licence": "Pexels License",
+    "status": "ready-for-preview"
+  },
+  "look.figure.hero": {
+    "image": "./assets/photography/look.figure.hero.webp",
+    "width": 704,
+    "height": 1600,
+    "alt": "Front / slight three-quarter, gold and vermilion",
+    "source": "https://pixabay.com/photos/wedding-saree-paithani-saree-1050932/",
+    "creator": "onlypaithani",
+    "licence": "CC0 under Pixabay terms (pre-2019 originals); model releases not verified",
+    "status": "preview-only"
+  },
+  "look.figure.left": {
+    "image": "./assets/photography/look.figure.left.webp",
+    "width": 500,
+    "height": 940,
+    "alt": "Three-quarter purple and gold",
+    "source": "https://pixabay.com/photos/saree-fashion-silk-dress-woman-362755/",
+    "creator": "Unnatisilks",
+    "licence": "CC0 under Pixabay terms (pre-2019 originals); model releases not verified",
+    "status": "preview-only"
+  },
+  "look.figure.right": {
+    "image": "./assets/photography/look.figure.right.webp",
+    "width": 500,
+    "height": 900,
+    "alt": "Angled emerald drape with extended fabric",
+    "source": "https://pixabay.com/photos/woman-sari-green-saree-fashion-360377/",
+    "creator": "Unnatisilks",
+    "licence": "CC0 under Pixabay terms (pre-2019 originals); model releases not verified",
+    "status": "preview-only"
+  },
+  "look.figure.left-far": {
+    "image": "./assets/photography/look.figure.left-far.webp",
+    "width": 400,
+    "height": 640,
+    "alt": "Rear three-quarter / profile, purple and warm gold",
+    "source": "https://pixabay.com/photos/paithani-saree-paithani-silk-1050925/",
+    "creator": "onlypaithani",
+    "licence": "CC0 under Pixabay terms (pre-2019 originals); model releases not verified",
+    "status": "preview-only"
+  },
+  "look.figure.right-far": {
+    "image": "./assets/photography/look.figure.right-far.webp",
+    "width": 400,
+    "height": 600,
+    "alt": "Angled red, downward look",
+    "source": "https://pixabay.com/photos/sari-red-woman-fashion-dress-358314/",
+    "creator": "Unnatisilks",
+    "licence": "CC0 under Pixabay terms (pre-2019 originals); model releases not verified",
+    "status": "preview-only"
+  },
+  "look.product.jhumka": {
+    "image": "./assets/photography/look.product.jhumka.webp",
+    "width": 594,
+    "height": 462,
+    "alt": "Gold-tone, ruby-coloured accents on white textile",
+    "source": "https://www.pexels.com/photo/elegant-gold-jhumka-earrings-on-white-fabric-29415954/",
+    "creator": "Arun Kumar",
+    "licence": "Pexels License",
+    "status": "ready-for-preview"
+  },
+  "footer.silk": {
+    "image": "./assets/photography/footer.silk.webp",
+    "width": 1920,
+    "height": 1080,
+    "alt": "Real photographed folded silk, red warm-grade",
+    "source": "https://www.pexels.com/photo/7232410/",
+    "creator": "Artem Podrez",
+    "licence": "Pexels License",
+    "status": "ready-for-preview"
+  },
+  "footer.zari": {
+    "image": "./assets/photography/footer.zari.webp",
+    "width": 1920,
+    "height": 167,
+    "alt": "Gold floral motifs woven across a deep red sari border.",
+    "source": "https://www.pexels.com/photo/elegant-woman-in-traditional-indian-saree-28943608/",
+    "creator": "Manish Jangid",
+    "licence": "Pexels License",
+    "status": "ready-for-preview"
+  },
+  "look.product.bangles": {
+    "image": "./assets/photography/look.product.bangles.webp",
+    "width": 594,
+    "height": 624,
+    "alt": "Two gold-tone bangles on warm ivory satin.",
+    "source": "https://www.pexels.com/photo/elegant-gold-bangles-on-soft-satin-fabric-32989026/",
+    "creator": "Kunal Lakhotia",
+    "licence": "Pexels License",
+    "status": "ready-for-preview"
+  }
+}

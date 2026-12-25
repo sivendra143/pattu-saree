@@ -9,6 +9,7 @@
 
 export const HERO = {
   slot: 'hero.main',                          // photography-lane key
+  clip: '', // Optional local MP4, or leave empty for the photograph.
   slotSmall: 'hero.phone',
   image: './assets/hero-shop.jpg',            // 2400 x 1600, landscape
   imageSmall: './assets/hero-shop-900.jpg',   // 900 x 1350 portrait, served to phones
@@ -24,10 +25,19 @@ export const HERO = {
 --------------------------------------------------------------------------- */
 
 export const MOODS = [
-  { slot: 'mood.1', name: 'Kanchipuram icons', note: 'Three-ply silk · temple border', image: './assets/moods/p28943474.jpg', position: '50% 30%', open: true },
-  { slot: 'mood.2', name: 'Zari signatures',   note: 'Gold on rose · heavy pallu',     image: './assets/moods/p41243502.jpg', position: '50% 26%', open: false },
-  { slot: 'mood.3', name: 'Banarasi heirlooms',note: 'Kadhwa brocade · silver buta',   image: './assets/moods/p28517477.jpg', position: '50% 28%', open: false },
-  { slot: 'mood.4', name: 'Festive radiance',  note: 'Emerald · gold selvedge',        image: './assets/moods/p33729211.jpg', position: '52% 24%', open: false },
-  { slot: 'mood.5', name: 'Bridal elan',       note: 'Crimson · real zari',            image: './assets/moods/p5704311.jpg',  position: '50% 24%', open: false },
-  { slot: 'mood.6', name: 'Wedding edit',      note: 'Rose silk · fine gold line',     image: './assets/moods/p35108820.jpg', position: '50% 26%', open: false }
+  { slot: 'mood.1', name: 'Kanchipuram icons', note: 'Three-ply silk · temple border', image: './assets/photography/mood.1.webp', position: '50% 30%', open: true },
+  { slot: 'mood.2', name: 'Zari signatures',   note: 'Gold on rose · heavy pallu',     image: './assets/photography/mood.2.webp', position: '50% 26%', open: false },
+  { slot: 'mood.3', name: 'Banarasi heirlooms',note: 'Kadhwa brocade · silver buta',   image: './assets/photography/mood.3.webp', position: '50% 28%', open: false },
+  { slot: 'mood.4', name: 'Festive radiance',  note: 'Emerald · gold selvedge',        image: './assets/photography/mood.4.webp', position: '52% 24%', open: false },
+  { slot: 'mood.5', name: 'Bridal elan',       note: 'Crimson · real zari',            image: './assets/photography/mood.5.webp',  position: '50% 24%', open: false },
+  { slot: 'mood.6', name: 'Wedding edit',      note: 'Rose silk · fine gold line',     image: './assets/photography/mood.6.webp', position: '50% 26%', open: false }
 ];
+
+// Poster is required. Empty video keeps that slot still.
+export const LOOPS = {
+  'hero.motion': { poster: HERO.image, video: HERO.clip },
+  ...Object.fromEntries(Array.from({length: 6}, (_, i) => [
+    `motion.reel.${i + 1}`,
+    { poster: `./assets/photography/mood.${i + 1}.webp`, video: '' },
+  ])),
+};

@@ -5,10 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>PATTU — Kanchipuram silk, in real time</title>
 <meta name="description" content="A saree house page where the silk is real-time cloth, not video. Drag the pallu, watch the zari catch light, choose a silk." />
+<link rel="icon" type="image/svg+xml" href="./assets/pattu-wordmark.svg" />
 <meta name="theme-color" content="#0d0a10" />
 <link rel="preload" as="image" href="./assets/hero-shop.jpg" imagesrcset="./assets/hero-shop-900.jpg 900w, ./assets/hero-shop.jpg 1600w" imagesizes="100vw" />
-<link rel="stylesheet" href="./fonts/inter-tight/fonts.css" />
-<link rel="stylesheet" href="./src/tokens.css" />
+<link rel="stylesheet" href="./fonts/inter.css" />
+<link rel="stylesheet" href="./tokens.css" />
+<link rel="stylesheet" href="./sections/05-try-the-look/look.css" />
+<link rel="stylesheet" href="./sections/08-the-rack/rack.css" />
+<link rel="stylesheet" href="./sections/10-silk-in-motion/motion.css" />
+<link rel="stylesheet" href="./sections/11-bridal/bridal.css" />
 <link rel="stylesheet" href="./src/style.css" />
 </head>
 <body>
@@ -17,23 +22,17 @@
 
 <header class="site-nav" id="top">
   <div class="nav-pill">
-    <a class="brand" href="#top" aria-label="PATTU home">
-      <svg class="brand-mark" viewBox="0 0 44 24" aria-hidden="true">
-        <path d="M22 3c2.6 2.2 4.2 4.4 4.2 6.4 0 2.4-1.9 4.3-4.2 4.3s-4.2-1.9-4.2-4.3C17.8 7.4 19.4 5.2 22 3Z"/>
-        <path d="M22 10.5c-3.4-2.6-7-3.4-10.4-2.3 1.2 3.6 3.6 6.1 7.2 7.1-1.6.2-3 .8-4.2 1.8 3.6 1.9 7.4 2 11.4.4l-4-7Z" opacity=".8"/>
-        <path d="M22 10.5c3.4-2.6 7-3.4 10.4-2.3-1.2 3.6-3.6 6.1-7.2 7.1 1.6.2 3 .8 4.2 1.8-3.6 1.9-7.4 2-11.4.4l4-7Z" opacity=".8"/>
-        <path d="M22 17.4c1.9 0 3.4 1.2 4.2 3.2-1.4.9-2.8 1.4-4.2 1.4s-2.8-.5-4.2-1.4c.8-2 2.3-3.2 4.2-3.2Z" opacity=".65"/>
-      </svg>
-      <span class="brand-name">PATTU</span>
+    <a class="brand" href="#hero" aria-label="PATTU home">
+      <img class="brand-crest" src="./assets/pattu-wordmark.svg" alt="PATTU" />
       <span class="brand-sub">Kanchipuram silk</span>
     </a>
 
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#top" class="is-on">Home</a>
+    <nav id="section-links" class="nav-links" aria-label="Sections">
+      <a href="#hero" class="is-on">Home</a>
       <a href="#look">Try the Look</a>
-      <a href="#pick">Pick a Silk</a>
+      <a href="#moods">Six Moods</a>
       <a href="#rack">The Rack</a>
-      <a href="#muse">The Muse</a>
+      <a href="#silk-in-motion">The Muse</a>
       <a href="#bridal">Bridal</a>
       <a href="#weave">The Weave</a>
     </nav>
@@ -45,7 +44,7 @@
       <button class="icon-btn" type="button" aria-label="Bag">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 11H7L6 8Z"/><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8"/></svg>
       </button>
-      <button class="icon-btn menu-btn" type="button" aria-label="Menu">
+      <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-controls="section-links" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <a class="btn btn-maroon btn-store" href="#house">Visit the Store
@@ -58,8 +57,8 @@
 <main>
   <!-- SCREEN 1 — the hero -->
   <section class="hero" id="hero">
-    <div class="hero-media">
-      <img id="hero-img" src="./assets/hero-shop.jpg" alt="A Kanchipuram silk shop: shelves stacked with folded sarees and bolts of colour, a lit aisle running back into the store." fetchpriority="high" decoding="async" />
+    <div class="hero-media" data-motion-key="hero.motion">
+      <img id="hero-img" src="./assets/hero-shop.jpg" alt="Mannequins wearing saris outside a shop." fetchpriority="high" decoding="async" />
     </div>
     <div class="hero-veil" aria-hidden="true"></div>
 
@@ -107,11 +106,148 @@
     </svg>
     <div class="moods-head">
       <p class="label">The archive</p>
-      <h2>Six moods. Timeless drapes.</h2>
-      <p class="lede">A silk for the muhurtham, a silk for a Tuesday. Six drapes from the archive, each one photographed in the shop before it went on the shelf.</p>
+      <h2>Six moods, <span class="accent">many ways to drape.</span></h2>
+      <p class="lede">Six settings for a saree, from a wedding morning to an evening out. The photographs are styling references.</p>
     </div>
     <div class="arch-row" id="archRow"></div>
   </section>
+
+  <!-- SCREEN 3 — try the look -->
+<section class="look" id="look" aria-label="Try the Look">
+  <div class="look__head">
+    <p class="look__eyebrow">Styled head to toe</p>
+    <h2 class="look__h2">Try the <span class="end">Look.</span></h2>
+    <p class="look__lead">Hold a piece to see how she wears it.</p>
+  </div>
+
+  <div class="look__stage" aria-hidden="true">
+      <figure data-img-key="look.figure.left-far" class="look__fig look__fig--far" style="left:9%;top:34%;--s:0.34;filter:blur(9px)">
+        <svg viewBox="0 0 200 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <circle cx="100" cy="40" r="21" fill="#E3D9CB" stroke="#D6C9B6"/>
+          <path d="M100 64c-16 0-28 6-33 17-5 13-8 36-11 60l-24 359h136l-24-359c-3-24-6-47-11-60-5-11-17-17-33-17z"
+                fill="#EDE6DA" stroke="#DCD2C2"/>
+          <path d="M108 66c12 3 21 9 25 18 4 12 6 32 7 56l22 360h-36z" fill="#E0D7C7"/>
+          <rect x="76" y="80" width="48" height="66" fill="#E3C7BE"/>
+        </svg>
+        <figcaption class="look__cap">placeholder drape</figcaption>
+      </figure>
+      <figure data-img-key="look.figure.left" class="look__fig look__fig--mid" style="left:23%;top:18%;--s:0.50;filter:blur(5px)">
+        <svg viewBox="0 0 200 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <circle cx="100" cy="40" r="21" fill="#E3D9CB" stroke="#D6C9B6"/>
+          <path d="M100 64c-16 0-28 6-33 17-5 13-8 36-11 60l-24 359h136l-24-359c-3-24-6-47-11-60-5-11-17-17-33-17z"
+                fill="#EDE6DA" stroke="#DCD2C2"/>
+          <path d="M108 66c12 3 21 9 25 18 4 12 6 32 7 56l22 360h-36z" fill="#E0D7C7"/>
+          <rect x="76" y="80" width="48" height="66" fill="#E3C7BE"/>
+        </svg>
+        <figcaption class="look__cap">placeholder drape</figcaption>
+      </figure>
+      <figure data-img-key="look.figure.hero" class="look__fig look__fig--hero" style="left:56%;top:3%;--s:1;filter:blur(0px)">
+        <svg viewBox="0 0 200 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <circle cx="100" cy="40" r="21" fill="#E3D9CB" stroke="#D6C9B6"/>
+          <path d="M100 64c-16 0-28 6-33 17-5 13-8 36-11 60l-24 359h136l-24-359c-3-24-6-47-11-60-5-11-17-17-33-17z"
+                fill="#EDE6DA" stroke="#DCD2C2"/>
+          <path d="M108 66c12 3 21 9 25 18 4 12 6 32 7 56l22 360h-36z" fill="#E0D7C7"/>
+          <rect x="76" y="80" width="48" height="66" fill="#E3C7BE"/>
+        </svg>
+        <figcaption class="look__cap">placeholder drape</figcaption>
+      </figure>
+      <figure data-img-key="look.figure.right" class="look__fig look__fig--mid look__fig--r" style="left:84%;top:17%;--s:0.48;filter:blur(5px)">
+        <svg viewBox="0 0 200 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <circle cx="100" cy="40" r="21" fill="#E3D9CB" stroke="#D6C9B6"/>
+          <path d="M100 64c-16 0-28 6-33 17-5 13-8 36-11 60l-24 359h136l-24-359c-3-24-6-47-11-60-5-11-17-17-33-17z"
+                fill="#EDE6DA" stroke="#DCD2C2"/>
+          <path d="M108 66c12 3 21 9 25 18 4 12 6 32 7 56l22 360h-36z" fill="#E0D7C7"/>
+          <rect x="76" y="80" width="48" height="66" fill="#E3C7BE"/>
+        </svg>
+        <figcaption class="look__cap">placeholder drape</figcaption>
+      </figure>
+      <figure data-img-key="look.figure.right-far" class="look__fig look__fig--far look__fig--r" style="left:95%;top:16%;--s:0.44;filter:blur(9px)">
+        <svg viewBox="0 0 200 500" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <circle cx="100" cy="40" r="21" fill="#E3D9CB" stroke="#D6C9B6"/>
+          <path d="M100 64c-16 0-28 6-33 17-5 13-8 36-11 60l-24 359h136l-24-359c-3-24-6-47-11-60-5-11-17-17-33-17z"
+                fill="#EDE6DA" stroke="#DCD2C2"/>
+          <path d="M108 66c12 3 21 9 25 18 4 12 6 32 7 56l22 360h-36z" fill="#E0D7C7"/>
+          <rect x="76" y="80" width="48" height="66" fill="#E3C7BE"/>
+        </svg>
+        <figcaption class="look__cap">placeholder drape</figcaption>
+      </figure>
+  </div>
+
+  <div class="look__side">
+    <ul class="look__grid">
+        <li class="card card--saree" style="grid-column:1/6;--c1:#177F73;--c2:#0F6E63;--ih:235px">
+          <div class="card__img" data-img-key="look.product.saree"><span class="card__ph">photo</span></div>
+          <div class="card__meta">
+            <p class="card__name">Turquoise Kanjivaram with Fish Pallu</p>
+            <p class="card__price">Styling reference</p>
+          </div>
+          <button class="card__add" type="button" aria-label="Add Turquoise Kanjivaram with Fish Pallu">+</button>
+        </li>
+        <li class="card card--blouse" style="grid-column:8/13;--c1:#C2506B;--c2:#A83E58;--ih:202px">
+          <div class="card__img" data-img-key="look.product.blouse"><span class="card__ph">photo</span></div>
+          <div class="card__meta">
+            <p class="card__name">Coral Rose Silk Blouse</p>
+            <p class="card__price">Styling reference</p>
+          </div>
+          <button class="card__add" type="button" aria-label="Add Coral Rose Silk Blouse">+</button>
+        </li>
+        <li class="card card--jewel" style="grid-column:1/5;--c1:#D9A24A;--c2:#B8862F;--ih:141px">
+          <div class="card__img" data-img-key="look.product.choker"><span class="card__ph">photo</span></div>
+          <div class="card__meta">
+            <p class="card__name">Coral and Pearl Choker</p>
+            <p class="card__price">Styling reference</p>
+          </div>
+          <button class="card__add" type="button" aria-label="Add Coral and Pearl Choker">+</button>
+        </li>
+        <li class="card card--jewel" style="grid-column:5/9;--c1:#D9A24A;--c2:#B8862F;--ih:154px">
+          <div class="card__img" data-img-key="look.product.jhumka"><span class="card__ph">photo</span></div>
+          <div class="card__meta">
+            <p class="card__name">Coral Jhumka Pair</p>
+            <p class="card__price">Styling reference</p>
+          </div>
+          <button class="card__add" type="button" aria-label="Add Coral Jhumka Pair">+</button>
+        </li>
+        <li class="card card--jewel" style="grid-column:9/13;--c1:#C9A227;--c2:#177F73;--ih:208px">
+          <div class="card__img" data-img-key="look.product.bangles"><span class="card__ph">photo</span></div>
+          <div class="card__meta">
+            <p class="card__name">Gold and Turquoise Bangles</p>
+            <p class="card__price">Styling reference</p>
+          </div>
+          <button class="card__add" type="button" aria-label="Add Gold and Turquoise Bangles">+</button>
+        </li>
+        <li class="card card--jewel" style="grid-column:1/7;--c1:#D9A24A;--c2:#B8862F;--ih:81px">
+          <div class="card__img" data-img-key="look.product.ottiyanam"><span class="card__ph">photo</span></div>
+          <div class="card__meta">
+            <p class="card__name">Conch Shell Ottiyanam</p>
+            <p class="card__price">Styling reference</p>
+          </div>
+          <button class="card__add" type="button" aria-label="Add Conch Shell Ottiyanam">+</button>
+        </li>
+    </ul>
+  </div>
+
+  <div class="look__pager">
+    <button class="look__arrow" type="button" aria-label="Previous look"><svg viewBox="0 0 16 10"><path d="M15 5H1M5 1 1 5l4 4"/></svg></button>
+    <p class="look__name"><b>Turquoise Tide</b><span>4 of 8</span></p>
+    <button class="look__arrow" type="button" aria-label="Next look"><svg viewBox="0 0 16 10"><path d="M1 5h14M11 1l4 4-4 4"/></svg></button>
+  </div>
+
+  <div class="look__buy">
+    <p class="look__price"><b>Styling preview</b><span>Not offered for sale</span></p>
+    <a class="look__cta" href="#rack">Explore the rack <i>↗</i></a>
+    <button class="look__save" type="button" aria-label="Save this look"><svg viewBox="0 0 24 22"><path d="M12 20S2 14 2 7.5A5 5 0 0 1 12 5a5 5 0 0 1 10 2.5C22 14 12 20 12 20z"/></svg></button>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>All sarees · every drape in one endless row</span>
+      <span>Zari · a study in borders and detail</span>
+      <span>The rack · browse the full rail of silks</span>
+      <span>The muse · the drape in motion</span>
+      <span>Bridal · heirloom silks for the day that matters</span>
+    </div>
+  </div>
+</section>
 
   <!-- SCREEN 2 — the weave -->
   <section class="weave" id="weave">
@@ -120,7 +256,7 @@
       <div class="weave-vignette" aria-hidden="true"></div>
           <div class="weave-copy">
         <p class="label">The weave</p>
-        <h2>Three-ply silk.<br />Zari that is silver, then gold.</h2>
+        <h2>Three-ply silk.<br />A closer look at <span class="accent">zari.</span></h2>
         <p class="lede">Kanchipuram silk is twisted from three plies, which is why the cloth keeps its fall after years of wearing. The border is woven with zari: silver thread wound round a silk core and dipped in gold, so the light moves along the border before it moves along the body.</p>
         <dl class="facts">
           <div><dt>Body</dt><dd>Three-ply mulberry silk, dyed before it goes on the loom.</dd></div>
@@ -133,40 +269,308 @@
 
   </section>
 
-  <!-- SCREEN 3 — the rack -->
-  <section class="rack" id="rack">
-    <div class="rack-head">
-      <p class="label">The rack</p>
-      <h2>Six silks, for now.</h2>
-      <p class="lede">Each one is drawn from the same cloth engine as the hero: a shot silk ground, a zari border and a small butta motif. Drag the rail sideways.</p>
-    </div>
-    <div class="rail-wrap">
-      <div class="rail" id="rail" tabindex="0" aria-label="Sarees on the rack. Drag or use the arrow keys."></div>
-      <div class="rail-fade rail-fade-l" aria-hidden="true"></div>
-      <div class="rail-fade rail-fade-r" aria-hidden="true"></div>
-    </div>
-    <p class="rack-note">Photography, prices and stock are placeholders in this preview build.</p>
-  </section>
+  <!-- SCREEN 4 — the rack -->
+<section class="rack" id="rack" aria-label="The Rack">
+  <div class="rack__head">
+    <p class="rack__eyebrow">The Rack</p>
+    <h2 class="rack__h2">A rail full <span class="end">of silk.</span></h2>
+    <p class="rack__lead">Brush your hand through the silks, or take one off the rail.</p>
+  </div>
 
-  <!-- SCREEN 4 — the house -->
-  <section class="house" id="house">
-    <div class="house-inner">
-      <p class="label">The house</p>
-      <h2>A saree house, opening soon.</h2>
-      <p class="lede">This page is the first build: the cloth, the weave and the rack. The shop, the real photographs and the prices come next.</p>
-      <div class="house-rows">
-        <div><span>Where</span><p>Vizag, Andhra Pradesh</p></div>
-        <div><span>Enquiries</span><p>Contact details to be added</p></div>
-        <div><span>Built with</span><p>Real-time cloth, drawn in the browser. No video, no watermark.</p></div>
+  <span class="rack__rod" aria-hidden="true"></span>
+
+  <div class="rack__row" aria-hidden="true">
+        <figure class="hanger hanger--plaid" style="left:14.0%;--c:#8E2440;--b:#C99A2E;--rot:-3.4deg;--sc:1.0;--dy:0px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.1" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger" style="left:26.0%;--c:#1B3F8F;--b:#C9A227;--rot:-1.6deg;--sc:1.0;--dy:14px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.2" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger" style="left:38.0%;--c:#E2D3B4;--b:#B98F3E;--rot:0.4deg;--sc:0.99;--dy:0px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.3" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger hanger--plaid" style="left:49.5%;--c:#4A6B3A;--b:#C58A2E;--rot:1.8deg;--sc:0.99;--dy:20px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.4" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger" style="left:59.0%;--c:#A3186B;--b:#D4A03A;--rot:2.8deg;--sc:0.98;--dy:0px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.5" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger" style="left:66.5%;--c:#8A7A1E;--b:#E0BE72;--rot:3.4deg;--sc:0.98;--dy:18px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.6" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger hanger--plaid" style="left:73.5%;--c:#5E6B2A;--b:#C9A227;--rot:4.0deg;--sc:0.97;--dy:4px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.7" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger" style="left:80.5%;--c:#2F6B5A;--b:#C58A2E;--rot:4.5deg;--sc:0.97;--dy:0px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.8" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger" style="left:87.5%;--c:#B03A2E;--b:#D8B45E;--rot:5.0deg;--sc:0.96;--dy:10px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.9" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger hanger--plaid" style="left:93.5%;--c:#6B3A78;--b:#C99A2E;--rot:5.4deg;--sc:0.96;--dy:0px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.10" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+  </div>
+  <span class="rack__floor" aria-hidden="true"></span>
+  <div class="rack__row rack__row--refl" aria-hidden="true">
+        <figure class="hanger" style="left:14.0%;--c:#8E2440;--b:#C99A2E;--rot:-3.4deg;--sc:1.0;--dy:0px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.1" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger" style="left:26.0%;--c:#1B3F8F;--b:#C9A227;--rot:-1.6deg;--sc:1.0;--dy:14px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.2" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger" style="left:38.0%;--c:#E2D3B4;--b:#B98F3E;--rot:0.4deg;--sc:0.99;--dy:0px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.3" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger" style="left:49.5%;--c:#4A6B3A;--b:#C58A2E;--rot:1.8deg;--sc:0.99;--dy:20px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.4" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger" style="left:59.0%;--c:#A3186B;--b:#D4A03A;--rot:2.8deg;--sc:0.98;--dy:0px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.5" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger" style="left:66.5%;--c:#8A7A1E;--b:#E0BE72;--rot:3.4deg;--sc:0.98;--dy:18px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.6" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger" style="left:73.5%;--c:#5E6B2A;--b:#C9A227;--rot:4.0deg;--sc:0.97;--dy:4px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.7" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger" style="left:80.5%;--c:#2F6B5A;--b:#C58A2E;--rot:4.5deg;--sc:0.97;--dy:0px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.8" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger" style="left:87.5%;--c:#B03A2E;--b:#D8B45E;--rot:5.0deg;--sc:0.96;--dy:10px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.9" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+        <figure class="hanger" style="left:93.5%;--c:#6B3A78;--b:#C99A2E;--rot:5.4deg;--sc:0.96;--dy:0px">
+          <span class="hanger__hook" aria-hidden="true"></span>
+          <span class="hanger__wood" aria-hidden="true"></span>
+          <span class="hanger__cloth" data-img-key="rack.saree.10" aria-hidden="true"><i class="hanger__border"></i></span>
+        </figure>
+  </div>
+
+  <div class="rack__chips">
+    <button class="rack__arrow" type="button" aria-label="Previous"><svg viewBox="0 0 16 10"><path d="M15 5H1M5 1 1 5l4 4"/></svg></button>
+    <div class="rack__track" role="tablist" aria-label="Filter the rack">
+          <button class="chip" type="button">All pieces<span class="chip__n">25</span></button>
+          <button class="chip chip--on" type="button">Silk Sarees<span class="chip__n">9</span></button>
+          <button class="chip" type="button">Half Sarees<span class="chip__n">4</span></button>
+          <button class="chip" type="button">Full-Sleeve Blouses<span class="chip__n">4</span></button>
+          <button class="chip" type="button">Half-Sleeve Blouses<span class="chip__n">8</span></button>
+          <button class="chip" type="button">Checked Sarees<span class="chip__n">5</span></button>
+          <button class="chip" type="button">Zari &amp; Brocade<span class="chip__n">4</span></button>
+    </div>
+    <button class="rack__arrow" type="button" aria-label="Next"><svg viewBox="0 0 16 10"><path d="M1 5h14M11 1l4 4-4 4"/></svg></button>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>All sarees · every drape in one endless row</span>
+      <span>Zari · a study in borders and detail</span>
+      <span>The rack · browse the full rail of silks</span>
+      <span>The muse · the drape in motion</span>
+      <span>Bridal · heirloom silks for the day that matters</span>
+      <span>Handwoven in Kanchipuram, one saree at a time</span>
+    </div>
+  </div>
+</section>
+
+  <!-- SCREEN 5 — silk in motion -->
+<section class="motion" id="silk-in-motion" aria-label="Silk, as it moves">
+  <div class="motion__head">
+    <div>
+      <p class="motion__eyebrow">The muse reels</p>
+      <h2 class="motion__h2">Silk, <span class="end">as it moves.</span></h2>
+    </div>
+    <div class="motion__aside">
+      <p class="motion__lead">Five drapes filmed where they are worn: a lamp room, a temple lane, a morning by the sea. Tap the centre reel to watch it full screen, with sound.</p>
+      <div class="motion__ctl">
+        <button class="motion__btn" type="button" aria-label="Previous reel"><svg viewBox="0 0 16 12"><path d="M15 6H1M5 1 1 6l4 5"/></svg></button>
+        <button class="motion__btn motion__btn--pause" type="button" aria-label="Pause"><svg viewBox="0 0 16 12"><path d="M5 1v10M11 1v10"/></svg></button>
+        <button class="motion__btn" type="button" aria-label="Next reel"><svg viewBox="0 0 16 12"><path d="M1 6h14M11 1l4 5-4 5"/></svg></button>
       </div>
     </div>
-    <footer class="foot">
-      <span class="wordmark small">PATTU</span>
-      <span>Preview build. Brand name, photography, prices and contact details are placeholders.</span>
-    </footer>
+  </div>
+
+  <div class="motion__row">
+      <article class="reel" style="--x:12%;--w:300px;--h:560px;--r:-4deg;--dy:58px;--c1:#8E2440;--c2:#5E1428">
+        <div class="reel__media" data-motion-key="motion.reel.1">
+          <span class="reel__top"><span class="reel__dot"></span>Reel 01<b>Preview</b></span>
+
+          <span class="reel__shade"></span>
+          <div class="reel__meta">
+            <p class="reel__cat">Kanjivaram silk</p>
+            <h3 class="reel__title">First light on the loom</h3>
+            <p class="reel__place">Styling study</p>
+          </div>
+          <span class="reel__bar"></span>
+        </div>
+      </article>
+      <article class="reel" style="--x:29%;--w:323px;--h:593px;--r:-2deg;--dy:20px;--c1:#B4682E;--c2:#7A3A18">
+        <div class="reel__media" data-motion-key="motion.reel.2">
+          <span class="reel__top"><span class="reel__dot"></span>Reel 02<b>Preview</b></span>
+
+          <span class="reel__shade"></span>
+          <div class="reel__meta">
+            <p class="reel__cat">Tissue Kanjivaram</p>
+            <h3 class="reel__title">The lamp room</h3>
+            <p class="reel__place">Styling study</p>
+          </div>
+          <span class="reel__bar"></span>
+        </div>
+      </article>
+      <article class="reel reel--on" style="--x:48.6%;--w:363px;--h:639px;--r:0deg;--dy:0px;--c1:#3E5C4A;--c2:#22382C">
+        <div class="reel__media" data-motion-key="motion.reel.3">
+          <span class="reel__top"><span class="reel__dot"></span>Reel 03<b>Preview</b></span>
+          <span class="reel__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5 18 12l-9 5.5z"/></svg></span>
+          <span class="reel__shade"></span>
+          <div class="reel__meta">
+            <p class="reel__cat">Hand-block cotton</p>
+            <h3 class="reel__title">Sea air</h3>
+            <p class="reel__place">Styling study</p>
+          </div>
+          <span class="reel__bar"></span>
+        </div>
+      </article>
+      <article class="reel" style="--x:68%;--w:315px;--h:600px;--r:2deg;--dy:12px;--c1:#5A1018;--c2:#2B0D15">
+        <div class="reel__media" data-motion-key="motion.reel.4">
+          <span class="reel__top"><span class="reel__dot"></span>Reel 04<b>Preview</b></span>
+
+          <span class="reel__shade"></span>
+          <div class="reel__meta">
+            <p class="reel__cat">Banarasi katan</p>
+            <h3 class="reel__title">Red, at dusk</h3>
+            <p class="reel__place">Styling study</p>
+          </div>
+          <span class="reel__bar"></span>
+        </div>
+      </article>
+      <article class="reel" style="--x:86%;--w:280px;--h:540px;--r:4deg;--dy:50px;--c1:#C2506B;--c2:#8E2440">
+        <div class="reel__media" data-motion-key="motion.reel.5">
+          <span class="reel__top"><span class="reel__dot"></span>Reel 05<b>Preview</b></span>
+
+          <span class="reel__shade"></span>
+          <div class="reel__meta">
+            <p class="reel__cat">Georgette</p>
+            <h3 class="reel__title">Old-city lanes</h3>
+            <p class="reel__place">Styling study</p>
+          </div>
+          <span class="reel__bar"></span>
+        </div>
+      </article>
+      <article class="reel" style="--x:99.5%;--w:280px;--h:540px;--r:5deg;--dy:56px;--c1:#C2506B;--c2:#8E2440">
+        <div class="reel__media" data-motion-key="motion.reel.6">
+          <span class="reel__top"><span class="reel__dot"></span>Reel 06<b>Preview</b></span>
+
+          <span class="reel__shade"></span>
+          <div class="reel__meta">
+            <p class="reel__cat">Georgette</p>
+            <h3 class="reel__title">Old-city lanes</h3>
+            <p class="reel__place">Styling study</p>
+          </div>
+          <span class="reel__bar"></span>
+        </div>
+      </article>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>All sarees · every drape in one endless row</span>
+      <span>Zari · a study in borders and detail</span>
+      <span>The rack · browse the full rail of silks</span>
+      <span>The muse · the drape in motion</span>
+      <span>Bridal · heirloom silks for the day that matters</span>
+    </div>
+  </div>
+</section>
+
+  <!-- SCREEN 6 — bridal -->
+<section class="bridal" id="bridal" aria-label="The Bridal Collection">
+  <span class="bridal__bg" aria-hidden="true" data-img-key="bridal.hero"></span>
+
+  <div class="bridal__copy">
+    <p class="bridal__eyebrow">For the muhurtham, and every vow after</p>
+    <h2 class="bridal__h2">The Bridal<br><span class="end">Collection.</span></h2>
+    <p class="bridal__lead">Seven lamps, one vow. Touch a lamp and the bride steps into its light.</p>
+    <div class="bridal__lamps">
+      <span class="lamp lamp--on"></span><span class="lamp lamp--on"></span><span class="lamp lamp--on"></span><span class="lamp lamp--on"></span><span class="lamp lamp--on"></span><span class="lamp"></span><span class="lamp"></span>
+      <span class="bridal__count">5 of 7 lamps lit</span>
+    </div>
+  </div>
+
+  <div class="bridal__piece">
+    <h3 class="bridal__name">Kumkum<br>Muhurtham Silk</h3>
+    <p class="bridal__meta">Kanjivaram · temple border</p>
+    <p class="bridal__price">Collection preview</p>
+    <div class="bridal__buy">
+      <a class="bridal__cta" href="#house">About the preview <i>↗</i></a>
+      <button class="bridal__save" type="button" aria-label="Save this piece"><svg viewBox="0 0 24 22"><path d="M12 20S2 14 2 7.5A5 5 0 0 1 12 5a5 5 0 0 1 10 2.5C22 14 12 20 12 20z"/></svg></button>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>All sarees · every drape in one endless row</span>
+      <span>Zari · a study in borders and detail</span>
+      <span>The rack · browse the full rail of silks</span>
+      <span>The muse · the drape in motion</span>
+      <span>Bridal · heirloom silks for the day that matters</span>
+    </div>
+  </div>
+</section>
+
+  <!-- SCREEN 4 — the house -->
+  <section class="house" id="house" aria-label="About PATTU">
+    <div class="house-ground" data-img-key="footer.silk" aria-hidden="true"></div>
+    <div class="house-inner">
+      <p class="label">The house</p>
+      <img class="footer-crest" src="./assets/pattu-wordmark.svg" alt="PATTU" />
+      <nav class="footer-nav" aria-label="Footer"><a href="#moods">Six moods</a><a href="#rack">The rack</a><a href="#bridal">Bridal</a></nav>
+    </div>
+    <div class="footer-zari" data-img-key="footer.zari" aria-hidden="true"></div>
+    <footer class="foot"><span>Design preview. Photographs are illustrative. No products are offered for sale.</span><a href="./assets/CREDITS.md">Photo credits</a></footer>
   </section>
 </main>
 
+<script src="./src/photo-slots.js"></script>
+<script src="./sections/images.js"></script>
 <script type="module" src="./src/main.js"></script>
+<script type="module" src="./src/loops.js"></script>
 </body>
 </html>
