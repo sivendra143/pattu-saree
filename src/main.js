@@ -22,7 +22,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 
 /* ---------------- six moods: one arch per entry in src/config.js ---------------- */
-const ARCH_PATH = 'M0,1 L0,0.68 C0.02,0.66 0.08,0.64 0.10,0.60 C0.10,0.55 0.05,0.53 0.03,0.49 C0.06,0.46 0.11,0.45 0.12,0.40 C0.12,0.34 0.07,0.32 0.05,0.28 C0.10,0.24 0.17,0.22 0.20,0.18 C0.26,0.08 0.38,0.02 0.50,0.01 C0.62,0.02 0.74,0.08 0.80,0.18 C0.83,0.22 0.90,0.24 0.95,0.28 C0.93,0.32 0.88,0.34 0.88,0.40 C0.89,0.45 0.94,0.46 0.97,0.49 C0.95,0.53 0.90,0.55 0.90,0.60 C0.92,0.64 0.98,0.66 1,0.68 L1,1 Z';
+const ARCH_PATH = document.querySelector('#archShape path')?.getAttribute('d') ?? '';
 
 (function buildMoods() {
   const row = document.getElementById('archRow');
@@ -30,13 +30,11 @@ const ARCH_PATH = 'M0,1 L0,0.68 C0.02,0.66 0.08,0.64 0.10,0.60 C0.10,0.55 0.05,0
   row.innerHTML = MOODS.map((m) => `
     <article class="arch${m.open ? ' is-open' : ''}">
       <div class="arch-frame">
-        <img src="${m.image}" alt="${m.name} — ${m.note}" loading="lazy" decoding="async" style="object-position:${m.position}" />
+        <img src="${m.image}" alt="" loading="lazy" decoding="async" style="object-position:${m.position}" />
         <svg class="arch-line" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="${ARCH_PATH}" fill="none" stroke="var(--gold)" stroke-width="1" vector-effect="non-scaling-stroke" /></svg>
       </div>
       <div class="arch-cap">
         <h3>${m.name}</h3>
-        <p>${m.note}</p>
-        <a class="arch-pill" href="#rack">View the mood</a>
       </div>
     </article>`).join('');
 })();
