@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--hide-scrollbars','--font-render-hinting=none']});
+const p = await b.newPage();
+await p.setViewport({width:1600,height:900,deviceScaleFactor:1});
+await p.goto(`https://sivendra143.github.io/pattu-saree/?capture=1&v=${process.argv[2]||Date.now()}`,{waitUntil:'networkidle2'});
+await new Promise(r=>setTimeout(r,2600));
+await p.evaluate(()=>{const el=document.querySelector('#weave');const top=el.getBoundingClientRect().top+window.scrollY;window.scrollTo({top:top+window.innerHeight*0.30,behavior:'instant'});});
+await new Promise(r=>setTimeout(r,1800));
+await p.screenshot({path:'/workspace/pattu/screens/live-weave-1600x900.png'});
+await b.close(); console.log('ok');
