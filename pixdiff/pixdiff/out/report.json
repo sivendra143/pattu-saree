@@ -1,0 +1,153 @@
+[
+ {
+  "section": "Hero",
+  "width": 1901,
+  "height": 887,
+  "shift_y": 0,
+  "colour_pct": 84.4,
+  "shape_pct": 57.4,
+  "left_ink_ref": 0,
+  "left_ink_ours": 0,
+  "regions": [
+   {
+    "region": "nav",
+    "colour_pct": 79.3,
+    "shape_pct": 82.7,
+    "offset": {
+     "dx": 35,
+     "dy": 0,
+     "dw": -35,
+     "dh": 0
+    }
+   },
+   {
+    "region": "eyebrow",
+    "colour_pct": 94.4,
+    "shape_pct": 90.4,
+    "offset": {
+     "dx": 13,
+     "dy": 0,
+     "dw": -13,
+     "dh": 0
+    }
+   },
+   {
+    "region": "headline",
+    "colour_pct": 81.9,
+    "shape_pct": 49.6,
+    "offset": {
+     "dx": 8,
+     "dy": 0,
+     "dw": -8,
+     "dh": 0
+    }
+   },
+   {
+    "region": "sub",
+    "colour_pct": 83.7,
+    "shape_pct": 81.4,
+    "offset": {
+     "dx": 18,
+     "dy": 0,
+     "dw": -18,
+     "dh": 0
+    }
+   },
+   {
+    "region": "cta",
+    "colour_pct": 66.6,
+    "shape_pct": 48.7,
+    "offset": {
+     "dx": 8,
+     "dy": 11,
+     "dw": -8,
+     "dh": -18
+    }
+   },
+   {
+    "region": "ticker",
+    "colour_pct": 26.1,
+    "shape_pct": 89.1,
+    "offset": {
+     "dx": 0,
+     "dy": 0,
+     "dw": 0,
+     "dh": -25
+    }
+   }
+  ]
+ },
+ {
+  "section": "Six moods",
+  "width": 1916,
+  "height": 671,
+  "shift_y": 0,
+  "colour_pct": 51.1,
+  "shape_pct": 73.9,
+  "left_ink_ref": 58,
+  "left_ink_ours": 58,
+  "regions": [
+   {
+    "region": "eyebrow",
+    "colour_pct": 19.4,
+    "shape_pct": 97.8,
+    "offset": {
+     "dx": 10,
+     "dy": -14,
+     "dw": -136,
+     "dh": 5
+    }
+   },
+   {
+    "region": "headline",
+    "colour_pct": 24.9,
+    "shape_pct": 99.1,
+    "offset": {
+     "dx": -3,
+     "dy": 28,
+     "dw": -883,
+     "dh": -65
+    }
+   },
+   {
+    "region": "lead",
+    "colour_pct": 15.1,
+    "shape_pct": 95.1,
+    "offset": {
+     "dx": -45,
+     "dy": -38,
+     "dw": 68,
+     "dh": 54
+    }
+   },
+   {
+    "region": "cards",
+    "colour_pct": 67.2,
+    "shape_pct": 56.4,
+    "offset": {
+     "dx": -19,
+     "dy": -36,
+     "dw": 51,
+     "dh": 36
+    }
+   },
+   {
+    "region": "labels",
+    "colour_pct": 92.4,
+    "shape_pct": 93.8,
+    "offset": {
+     "dx": -51,
+     "dy": -5,
+     "dw": 125,
+     "dh": 17
+    }
+   },
+   {
+    "region": "footer-strip",
+    "colour_pct": 87.4,
+    "shape_pct": 100.0,
+    "offset": null
+   }
+  ]
+ }
+]
