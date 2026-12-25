@@ -56,7 +56,7 @@
   .motion{height:auto}
   .motion__head{position:static;grid-template-columns:1fr;gap:18px;padding:26px var(--pad) 0}
   .motion__aside{justify-items:start;text-align:left;gap:16px}
-  .motion__row{position:relative;height:auto;display:flex;gap:14px;overflow-x:auto;padding:26px var(--pad) 30px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .motion__row{position:relative;height:auto;display:flex;gap:14px;overflow-x:auto;padding:26px var(--pad) 74px;scroll-snap-type:x mandatory;scrollbar-width:none}
   .motion__row::-webkit-scrollbar{display:none}
   .reel{position:relative;top:auto;left:auto;flex:0 0 62%;width:auto;height:56vh;transform:none;scroll-snap-align:center}
   .motion .ticker{position:relative}
