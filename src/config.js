@@ -34,10 +34,11 @@ export const MOODS = [
 ];
 
 // Poster is required. Empty video keeps that slot still.
+const CLIPS = { 'motion.reel.4': './assets/photography/motion.reel.4.mp4' };
 export const LOOPS = {
   'hero.motion': { poster: HERO.image, video: HERO.clip },
   ...Object.fromEntries(Array.from({length: 6}, (_, i) => [
     `motion.reel.${i + 1}`,
-    { poster: `./assets/photography/mood.${i + 1}.webp`, video: '' },
+    { poster: `./assets/photography/mood.${i + 1}.webp`, video: CLIPS[`motion.reel.${i + 1}`] || '' },
   ])),
 };

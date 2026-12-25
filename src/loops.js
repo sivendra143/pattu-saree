@@ -20,12 +20,13 @@ for (const slot of document.querySelectorAll('[data-motion-key]')) {
     slot.prepend(still);
   }
   if (!config.video) continue;
-  const reel = {slot, config, visible: false, failed: false, video: null};
+  const reel = {slot, config, visible: false, failed: false, pausedByViewer: false, video: null, button: null};
   active.push(reel);
 }
 function sync(reel) {
   const {slot, config} = reel;
-  if (!allowed() || !reel.visible || reel.failed) {
+  if (reel.button) reel.button.hidden = !allowed() || !reel.visible || reel.failed;
+  if (!allowed() || !reel.visible || reel.failed || reel.pausedByViewer) {
     reel.video?.pause();
     slot.classList.remove('loop-playing');
     return;
@@ -43,7 +44,18 @@ function sync(reel) {
     for (const event of ['pause', 'waiting', 'stalled', 'error']) {
       video.addEventListener(event, () => slot.classList.remove('loop-playing'));
     }
-    video.addEventListener('error', () => { reel.failed = true; });
+    video.addEventListener('error', () => { reel.failed = true; sync(reel); });
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'loop-toggle';
+    button.textContent = 'Pause motion';
+    button.addEventListener('click', () => {
+      reel.pausedByViewer = !reel.pausedByViewer;
+      button.textContent = reel.pausedByViewer ? 'Play motion' : 'Pause motion';
+      sync(reel);
+    });
+    slot.append(button);
+    reel.button = button;
     slot.prepend(video);
     reel.video = video;
     video.src = config.video;

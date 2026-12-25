@@ -62,3 +62,7 @@ Prices are stock licence listings, not quotes or purchase approvals. No paid ass
 | `look.product.choker` | Found a clean editorial photograph of a short gold-tone choker, but the necklace is cropped by the top edge and sits on dark red textile; not a white packshot. | [Pexels #28939437](https://www.pexels.com/photo/28939437/) is free for an editorial substitute if needed. [Getty #1286070840](https://www.gettyimages.in/detail/photo/beautiful-indian-style-gold-necklace-jewelry-laying-royalty-free-image/1286070840) is white-ground but is a longer necklace, not a choker. [Getty India](https://www.gettyimages.in/plans-and-pricing) lists ₹14,000 for a medium single image, not an asset checkout quote. |
 | `look.product.ottiyanam` | No approved free isolated bridal waist-belt packshot. Wedding jewellery portraits and listings whose image rights are not licensed are not substitutes. | No exact paid stock photo and price verified. Photograph the actual belt laid straight across white. |
 | `brand.wordmark` | Brand asset, not photography; excluded from stock search. | Use the owned PATTU wordmark. |
+
+## Motion preview
+
+`motion.reel.4.mp4` is an AI-animated loop made from the Pexels bridal portrait used for `mood.4`, photo 35963161 by Deepak Sharma. The clip is a styling study, not footage made for PATTU and not evidence of endorsement or an item for sale.
