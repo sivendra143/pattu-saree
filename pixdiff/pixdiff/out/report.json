@@ -4,15 +4,15 @@
   "width": 1901,
   "height": 887,
   "shift_y": 0,
-  "colour_pct": 84.4,
-  "shape_pct": 57.4,
+  "colour_pct": 85.2,
+  "shape_pct": 46.0,
   "left_ink_ref": 0,
   "left_ink_ours": 0,
   "regions": [
    {
     "region": "nav",
-    "colour_pct": 79.3,
-    "shape_pct": 82.7,
+    "colour_pct": 73.7,
+    "shape_pct": 61.0,
     "offset": {
      "dx": 35,
      "dy": 0,
@@ -22,8 +22,8 @@
    },
    {
     "region": "eyebrow",
-    "colour_pct": 94.4,
-    "shape_pct": 90.4,
+    "colour_pct": 75.3,
+    "shape_pct": 58.8,
     "offset": {
      "dx": 13,
      "dy": 0,
@@ -33,8 +33,8 @@
    },
    {
     "region": "headline",
-    "colour_pct": 81.9,
-    "shape_pct": 49.6,
+    "colour_pct": 83.8,
+    "shape_pct": 43.2,
     "offset": {
      "dx": 8,
      "dy": 0,
@@ -44,8 +44,8 @@
    },
    {
     "region": "sub",
-    "colour_pct": 83.7,
-    "shape_pct": 81.4,
+    "colour_pct": 75.9,
+    "shape_pct": 78.7,
     "offset": {
      "dx": 18,
      "dy": 0,
@@ -55,19 +55,19 @@
    },
    {
     "region": "cta",
-    "colour_pct": 66.6,
+    "colour_pct": 65.1,
     "shape_pct": 48.7,
     "offset": {
      "dx": 8,
-     "dy": 11,
+     "dy": 31,
      "dw": -8,
-     "dh": -18
+     "dh": -38
     }
    },
    {
     "region": "ticker",
-    "colour_pct": 26.1,
-    "shape_pct": 89.1,
+    "colour_pct": 25.4,
+    "shape_pct": 88.5,
     "offset": {
      "dx": 0,
      "dy": 0,
@@ -82,8 +82,8 @@
   "width": 1916,
   "height": 671,
   "shift_y": 0,
-  "colour_pct": 51.1,
-  "shape_pct": 73.9,
+  "colour_pct": 34.8,
+  "shape_pct": 46.5,
   "left_ink_ref": 58,
   "left_ink_ours": 58,
   "regions": [
@@ -122,8 +122,8 @@
    },
    {
     "region": "cards",
-    "colour_pct": 67.2,
-    "shape_pct": 56.4,
+    "colour_pct": 59.9,
+    "shape_pct": 31.6,
     "offset": {
      "dx": -19,
      "dy": -36,
@@ -133,8 +133,8 @@
    },
    {
     "region": "labels",
-    "colour_pct": 92.4,
-    "shape_pct": 93.8,
+    "colour_pct": 23.4,
+    "shape_pct": 99.2,
     "offset": {
      "dx": -51,
      "dy": -5,
@@ -144,7 +144,7 @@
    },
    {
     "region": "footer-strip",
-    "colour_pct": 87.4,
+    "colour_pct": 16.2,
     "shape_pct": 100.0,
     "offset": null
    }
