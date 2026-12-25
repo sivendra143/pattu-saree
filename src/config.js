@@ -22,46 +22,10 @@ export const HERO = {
 --------------------------------------------------------------------------- */
 
 export const MOODS = [
-  {
-    name: 'Kanchipuram',
-    note: 'Three-ply silk · temple border',
-    image: './assets/moods/10317113.jpg',
-    position: '50% 50%',
-    open: false
-  },
-  {
-    name: 'Banarasi',
-    note: 'Kadhwa brocade · gold buta',
-    image: './assets/moods/38890438.jpg',
-    position: '50% 55%',
-    open: false
-  },
-  {
-    name: 'Bridal red',
-    note: 'Crimson ground · heavy zari pallu',
-    image: './assets/moods/5439054.jpg',
-    position: '50% 50%',
-    open: false
-  },
-  {
-    name: 'Temple green',
-    note: 'Peacock zari · korvai border',
-    image: './assets/moods/6167463.jpg',
-    position: '50% 50%',
-    open: false
-  },
-  {
-    name: 'Gold tissue',
-    note: 'Tissue silk · real zari',
-    image: './assets/moods/5447529.jpg',
-    position: '50% 50%',
-    open: false
-  },
-  {
-    name: 'The Muse',
-    note: 'Silk, worn',
-    image: './assets/moods/28943474.jpg',
-    position: '50% 38%',
-    open: true
-  }
+  { name: 'Kanchipuram icons', note: 'Three-ply silk · temple border', image: './assets/moods/p28943474.jpg', position: '50% 30%', open: true },
+  { name: 'Zari signatures',   note: 'Gold on rose · heavy pallu',     image: './assets/moods/p41243502.jpg', position: '50% 26%', open: false },
+  { name: 'Banarasi heirlooms',note: 'Kadhwa brocade · silver buta',   image: './assets/moods/p28517477.jpg', position: '50% 28%', open: false },
+  { name: 'Festive radiance',  note: 'Emerald · gold selvedge',        image: './assets/moods/p33729211.jpg', position: '52% 24%', open: false },
+  { name: 'Bridal elan',       note: 'Crimson · real zari',            image: './assets/moods/p5704311.jpg',  position: '50% 24%', open: false },
+  { name: 'Wedding edit',      note: 'Rose silk · fine gold line',     image: './assets/moods/p35108820.jpg', position: '50% 26%', open: false }
 ];
