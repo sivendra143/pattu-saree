@@ -57,3 +57,16 @@ blank. It is the only difference in the render path.
 2. **Motion** — cloth simulation, pointer drag, scroll-driven weave, reveals. Done.
 3. **Polish** — in progress: drape poses per silk, a second cloth state for the
    rack, fold-level shadow detail, a slower settling wind.
+
+## Build loop
+
+`tools/deploy.sh "commit message" [section ...]` commits, pushes with the vault
+token, waits for Pages, shoots the live page at 1600x900 and 390x844, and writes
+side-by-side comparisons (reference left, ours right) into `screens/`.
+
+Reference screenshots live at `/workspace/ref/noolam/*.png` and
+`/workspace/ref/aruvi/*.jpg`; the reference prompt list is
+`/workspace/ref/docs/noolam-PROMPTS.md`.
+
+The hero image `assets/hero-silk.jpg` is rendered from the cloth engine:
+`tools/heroshot.mjs` (fill mode, 2560x1440). Re-run it only if the shader changes.
