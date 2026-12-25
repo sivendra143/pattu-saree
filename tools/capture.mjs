@@ -1,7 +1,7 @@
 import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
 
-const BASE = process.env.BASE || 'http://localhost:8899/index.html?capture=1';
+const BASE = process.env.BASE || 'https://sivendra143.github.io/pattu-saree/?capture=1';
 const OUT = process.env.OUT || '/workspace/pattu/screens';
 const tag = process.env.TAG || 'm';
 fs.mkdirSync(OUT, { recursive: true });
@@ -26,7 +26,7 @@ for (const vp of [{ w: 1600, h: 900, n: '1600x900' }, { w: 390, h: 844, n: '390x
     await page.evaluate((s) => {
       const el = document.querySelector(s);
       const top = el.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: top + (s === '#weave' ? window.innerHeight * 0.85 : 0), behavior: 'instant' });
+      window.scrollTo({ top: top + (s === '#weave' ? window.innerHeight * 0.28 : 0), behavior: 'instant' });
     }, sel);
     await new Promise((r) => setTimeout(r, 1700));
     await page.screenshot({ path: `${OUT}/${tag}-${name}-${vp.n}.png` });
