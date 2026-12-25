@@ -1,55 +1,82 @@
+/* The Bridal Collection — arch carousel.
+   Reference: noolam 10-bridal.png (1886x810). Seven tall arch-topped cards on a
+   downward-curving fan: the centre card raised and largest with a gold edge, the
+   outer cards shorter, lower and rotated away. Caption sits under the centre
+   card. One full screen at desktop. */
+.bridal{--ticker-h:61px;--pad:clamp(20px,3.05vw,58px);--ch:clamp(240px,47vh,470px)}
 
-/* The Bridal Collection. Reference: aruvi/screenshots/11-bridal.jpg (1920x1080) */
-.bridal{--ticker-h:61px;--pad:clamp(24px,4vw,64px)}
+.bridal{position:relative;height:100vh;min-height:660px;overflow:hidden;background:var(--paper);color:var(--ink);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(16px,3vh,34px) 0 calc(var(--ticker-h) + clamp(6px,1.4vh,16px))}
 
-.bridal{position:relative;height:auto;min-height:clamp(430px,62vh,640px);overflow:hidden;color:#F6F1E7;
-  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(24px,4vw,72px);
-  padding:clamp(40px,5.4vh,72px) var(--pad) calc(var(--ticker-h) + clamp(26px,4vh,48px))}
-.bridal__bg{position:absolute;inset:0;z-index:0;
+/* ---------- head ---------- */
+.bridal__head{position:relative;z-index:5;text-align:center;padding:0 var(--pad)}
+.bridal__eyebrow{display:inline-flex;align-items:center;gap:12px;margin:0 0 clamp(8px,1.4vh,14px);
+  font-size:var(--t-eyebrow);font-weight:var(--fw-medium);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--ink-3)}
+.bridal__eyebrow::before{content:"";width:30px;height:1px;background:var(--gold-deep)}
+.bridal__h2{margin:0;font-size:clamp(29px,4.1vw,66px);line-height:1.02;font-weight:var(--fw-heavy);letter-spacing:-.03em;color:var(--ink)}
+.bridal__h2 .end{background:var(--grad-accent);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+
+/* ---------- the fan ---------- */
+.bridal__stage{position:relative;flex:0 0 auto;height:calc(var(--ch) * 1.02);margin-top:clamp(8px,1.8vh,20px)}
+.bridal__card{position:absolute;top:var(--dy,0px);left:calc(50% + var(--dx,0px));margin:0;
+  height:calc(var(--ch) * var(--k));width:calc(var(--ch) * var(--k) * .73);
+  transform:translateX(-50%) rotate(var(--r,0deg));transform-origin:50% 100%;
+  border-radius:50% 50% 4px 4px / 26.6% 26.6% 4px 4px;
+  overflow:hidden;z-index:var(--z,1);
   background:
-    radial-gradient(58% 120% at 84% 4%,rgba(248,214,148,.44),rgba(248,214,148,0) 62%),
-    radial-gradient(48% 90% at 6% 98%,rgba(255,176,120,.26),rgba(255,176,120,0) 68%),
-    linear-gradient(118deg,#7C1730 0%,#8E2440 40%,#5C1427 100%)}
-.bridal__bg::after{content:"";position:absolute;inset:0;
-  background:radial-gradient(90% 90% at 50% 118%,rgba(24,8,12,.62),rgba(24,8,12,0) 72%),
-    linear-gradient(90deg,rgba(24,8,12,.30) 0%,rgba(24,8,12,.04) 48%,rgba(24,8,12,.26) 100%)}
+    radial-gradient(76% 46% at 50% 2%,rgba(255,246,226,.34),rgba(255,246,226,0) 64%),
+    linear-gradient(158deg,var(--c1),var(--c2));
+  box-shadow:0 24px 48px -28px rgba(21,17,13,.5)}
+.bridal__card::before{content:"";position:absolute;inset:0;z-index:2;
+  background:repeating-linear-gradient(97deg,rgba(0,0,0,.10) 0 1px,rgba(255,255,255,.09) 1px 9px);opacity:.55}
+.bridal__card svg{position:absolute;left:50%;bottom:-1%;height:93%;width:auto;transform:translateX(-50%);z-index:1;opacity:.95}
+.bridal__card:nth-child(even) svg{transform:translateX(-50%) scaleX(-1)}
+.bridal__card--c{box-shadow:0 30px 60px -30px rgba(21,17,13,.55)}
+.bridal__card--c::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;box-shadow:inset 0 0 0 2px var(--gold);pointer-events:none}
 
-.bridal__copy{position:relative;max-width:620px;grid-column:1;z-index:3}
-.bridal__eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;font-size:var(--t-eyebrow);font-weight:var(--fw-medium);color:rgba(246,241,231,.8)}
-.bridal__eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
-.bridal__h2{margin:0;font-size:clamp(38px,4.9vw,94px);line-height:.98;font-weight:var(--fw-heavy);letter-spacing:-.025em;color:#FBF6EC}
-.bridal__h2 .end{background:linear-gradient(96deg,#E7A7A0 0%,#E6C27A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.bridal__lead{margin:26px 0 0;max-width:420px;font-size:var(--t-lead);line-height:1.55;color:rgba(246,241,231,.88)}
-.bridal__lamps{display:flex;align-items:center;gap:10px;margin-top:26px}
-.lamp{width:11px;height:11px;border-radius:50%;background:rgba(246,241,231,.24)}
-.lamp--on{background:var(--gold);box-shadow:0 0 10px rgba(230,194,122,.75)}
-.bridal__count{margin-left:6px;font-size:var(--t-micro);letter-spacing:.02em;color:rgba(246,241,231,.78)}
+/* ---------- caption under the centre card ---------- */
+.bridal__info{position:relative;z-index:6;text-align:center;padding:clamp(12px,2.4vh,24px) var(--pad) 0}
+.bridal__name{margin:0;font-size:clamp(21px,2.15vw,34px);line-height:1.1;font-weight:var(--fw-heavy);letter-spacing:-.02em;color:var(--ink)}
+.bridal__meta{margin:8px 0 0;font-size:var(--t-body);color:var(--ink-3)}
+.bridal__price{display:inline-flex;flex-direction:column;align-items:center;gap:7px;margin:10px 0 0}
+.bridal__price b{font-size:clamp(16px,1.3vw,21px);font-weight:var(--fw-semibold);letter-spacing:.01em;color:var(--gold-deep)}
+.bridal__price i{display:block;width:104px;height:1px;
+  background:repeating-linear-gradient(90deg,var(--gold) 0 5px,rgba(226,182,92,0) 5px 10px)}
 
-.bridal__piece{position:relative;width:min(420px,34vw);grid-column:2;justify-self:end;z-index:3;
-  padding-top:18px;border-top:1px solid rgba(230,194,122,.38)}
-.bridal__name{margin:0;font-size:clamp(28px,2.6vw,50px);line-height:1.04;font-weight:var(--fw-heavy);letter-spacing:-.02em;color:#FBF6EC}
-.bridal__meta{margin:14px 0 0;font-size:var(--t-body);color:rgba(246,241,231,.78)}
-.bridal__price{margin:18px 0 0;font-size:clamp(18px,1.5vw,28px);font-weight:var(--fw-semibold);color:#FBF6EC}
-.bridal__buy{display:flex;align-items:center;gap:14px;margin-top:26px}
-.bridal__cta{display:inline-flex;align-items:center;gap:14px;height:52px;padding:0 8px 0 24px;border:0;border-radius:var(--r-pill);
-  background:var(--maroon);color:#fff;font-family:inherit;font-size:var(--t-price);font-weight:var(--fw-medium);cursor:pointer}
-.bridal__cta i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-style:normal;font-size:17px}
-.bridal__save{width:46px;height:46px;border-radius:50%;border:1px solid rgba(246,241,231,.35);background:rgba(0,0,0,.25);display:grid;place-items:center;cursor:pointer}
-.bridal__save svg{width:18px;height:16px;fill:none;stroke:#F6F1E7;stroke-width:1.3}
+/* ---------- controls ---------- */
+.bridal__row{position:relative;z-index:6;display:flex;align-items:center;justify-content:center;gap:12px;
+  margin-top:clamp(12px,2.2vh,22px);padding:0 var(--pad)}
+.bridal__arrow{width:46px;height:46px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);background:#fff;
+  display:grid;place-items:center;cursor:default}
+.bridal__arrow svg{width:16px;height:10px}
+.bridal__arrow path{stroke:var(--ink-4);stroke-width:1.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bridal__cta{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 8px 0 24px;border:0;border-radius:var(--r-pill);
+  background:var(--maroon);color:#fff;text-decoration:none;font-family:inherit;font-size:var(--t-price);font-weight:var(--fw-medium);white-space:nowrap}
+.bridal__cta i{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-style:normal;font-size:16px}
+.bridal__save{width:46px;height:46px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:default}
+.bridal__save svg{width:18px;height:16px;fill:none;stroke:var(--ink-4);stroke-width:1.3}
 
-.bridal .ticker{position:absolute;left:0;right:0;bottom:0;height:var(--ticker-h);background:var(--maroon-deep);color:var(--ticker-ink);display:flex;align-items:center;overflow:hidden;z-index:6}
+/* ---------- ticker ---------- */
+.bridal .ticker{position:absolute;left:0;right:0;bottom:0;height:var(--ticker-h);background:var(--maroon-deep);color:var(--ticker-ink);display:flex;align-items:center;overflow:hidden;z-index:7}
 .bridal .ticker__track{display:flex;gap:30px;white-space:nowrap;font-size:clamp(10px,.72vw,13.5px);font-weight:var(--fw-medium);letter-spacing:.13em;text-transform:uppercase;animation:tick 46s linear infinite;padding-left:100vw}
 .bridal .ticker__track span::after{content:"\25C6";margin-left:30px;color:var(--gold);font-size:7px;vertical-align:2px}
 @keyframes tick{to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.bridal .ticker__track{animation:none}}
 
+/* ---------- phone: three cards, no horizontal overflow ---------- */
 @media (max-width:900px){
-  .bridal{--ticker-h:44px;--pad:20px}
-  .bridal{min-height:0;display:block;padding:26px 0 0}
-  .bridal__copy{padding:0 var(--pad);max-width:none}
-  .bridal__piece{width:auto;justify-self:stretch;padding:24px var(--pad) 0;border-top:0}
-  .bridal__lead{max-width:none;margin-top:18px}
-  .bridal__lamps{margin-top:20px}
-  .bridal__bg::after{background:linear-gradient(180deg,rgba(24,8,12,.18) 0%,rgba(24,8,12,.42) 46%,rgba(24,8,12,.72) 100%)}
-  .bridal .ticker{position:relative;margin-top:26px}
+  .bridal{--ticker-h:44px;--ch:clamp(212px,56vw,300px)}
+  .bridal{height:auto;min-height:0;padding:26px 0 0}
+  .bridal__h2{font-size:clamp(27px,7.4vw,38px);letter-spacing:-.028em}
+  .bridal__stage{height:calc(var(--ch) * 1.14);margin-top:16px}
+  .bridal__card:nth-child(1),.bridal__card:nth-child(2),
+  .bridal__card:nth-child(6),.bridal__card:nth-child(7){display:none}
+  .bridal__info{padding-top:18px}
+  .bridal__name{font-size:clamp(20px,5.6vw,26px)}
+  .bridal__row{gap:9px;margin-top:16px}
+  .bridal__arrow,.bridal__save{width:40px;height:40px}
+  .bridal__cta{height:44px;padding:0 6px 0 18px;font-size:12px;gap:9px}
+  .bridal__cta i{width:28px;height:28px;font-size:14px}
+  .bridal .ticker{position:relative;margin-top:20px}
 }
