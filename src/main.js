@@ -51,7 +51,12 @@ window.addEventListener('scroll', onScroll, { passive: true });
 (() => {
   const nav = $('.site-nav');
   const menu = $('.menu-btn', nav);
-  const links = $$('.nav-links a', nav);
+  const list = $('.nav-links', nav);
+  const links = $$('.nav-links a', list);
+  const indicator = document.createElement('span');
+  indicator.className = 'nav-indicator';
+  indicator.setAttribute('aria-hidden', 'true');
+  list.prepend(indicator);
   const targets = links.map(link => document.getElementById(link.hash.slice(1)));
   function menuOpen(open) {
     menu.setAttribute('aria-expanded', String(open));
@@ -79,10 +84,27 @@ window.addEventListener('scroll', onScroll, { passive: true });
       if (i === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+    const bounds = links[current].getBoundingClientRect();
+    const left = bounds.left - list.getBoundingClientRect().left;
+    indicator.style.width = `${bounds.width}px`;
+    indicator.style.transform = `translateX(${left}px)`;
+    list.classList.toggle('indicator-on', bounds.width > 0);
   };
   window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, {passive: true});
+  window.addEventListener('resize', update, {passive: true});
+  document.fonts?.ready.then(update);
   update();
 })();
+
+// Repeat equal-length ribbons so they start full and loop without an empty lead-in.
+$$('.ticker__track').forEach(track => {
+  const first = document.createElement('span');
+  first.className = 'ticker-set';
+  first.append(...track.children);
+  const second = first.cloneNode(true);
+  second.setAttribute('aria-hidden','true');
+  track.replaceChildren(first, second);
+});
 
 /* ---------------- reveals ---------------- */
 $$('.weave-copy > *, .rack-head > *, .house-inner > *, .rack-note').forEach((el) => el.classList.add('rv'));
