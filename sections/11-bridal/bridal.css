@@ -82,3 +82,10 @@
   .bridal__cta i{width:28px;height:28px;font-size:14px}
   .bridal .ticker{position:absolute;bottom:0;margin-top:0}
 }
+
+/* ---------- narrow phones: the long eyebrow on one line ---------- */
+/* "For the muhurtham, and every vow after" at 0.06em runs to 328px inside the
+   320px a 360px phone leaves, so the last word drops alone under the gold rule.
+   The reference capture is 1886 wide and settles nothing at 360, so the token
+   stands above 380 and eases to 0.03em below it, which lands at about 316px. */
+@media (max-width:380px){.bridal__eyebrow{letter-spacing:0.03em}}
