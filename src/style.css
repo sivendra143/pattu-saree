@@ -553,4 +553,7 @@ a { color: inherit; text-decoration: none; }
 @keyframes ribbon-loop { to { transform:translateX(-50%); } }
 @media (prefers-reduced-motion:reduce) { :is(.look,.rack,.motion,.bridal) .ticker__track:has(.ticker-set) { animation:none; } }
 
-.look__arrow[disabled], .look__save[disabled], .bridal__save[disabled], .card__add[disabled] { cursor: default; opacity: 1; }
+.look__arrow[disabled], .look__save[disabled], .bridal__save[disabled], .card__add[disabled],
+.nav-actions .icon-btn[disabled] { cursor: default; opacity: 1; }
+.nav-actions .icon-btn[disabled]:hover { background: rgba(255, 255, 255, 0.1); }
+.site-nav.is-light .nav-actions .icon-btn[disabled]:hover { background: var(--paper-soft); }
