@@ -498,7 +498,7 @@ a { color: inherit; text-decoration: none; }
 /* Desktop coordinates follow the full-width archive reference. */
 .arch-defs { position: absolute; pointer-events: none; }
 .moods { padding: clamp(55px,4.2vw,81px) 0 clamp(24px,2vw,38px); }
-.moods-head .eyebrow { grid-column: 1; grid-row: 1; margin: 0; letter-spacing:.08em; }
+.moods-head .eyebrow { grid-column: 1; grid-row: 1; margin: 0; }
 .moods-head .lede { margin-top: 8px; }
 .moods-head h2 { margin-top: 10px; text-wrap: initial; }
 .arch-row { max-width: 1400px; margin: clamp(44px,4.15vw,80px) auto 0; padding: 0; gap: clamp(20px,3.1vw,60px); width: 74%; }

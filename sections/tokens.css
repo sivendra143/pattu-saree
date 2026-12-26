@@ -68,7 +68,10 @@
   --ls-h2: -0.039em;     /* Inter 800 at 76px reproduces the reference's 983px line */
   --ls-h3: -0.015em;
   --ls-body: 0;
-  --ls-eyebrow: 0.28em;
+  /* eyebrow tracking, measured against the reference on one shared sentence:
+     "For the muhurtham, and every vow after". The reference draws 392px of ink at cap 11px;
+     0.28em drew 516px, 32% too wide. 0.04em is the estimate that matches (+/-0.015em). */
+  --ls-eyebrow: 0.06em;
   --ls-label: 0.2em;
   --ls-micro: 0.14em;
 
