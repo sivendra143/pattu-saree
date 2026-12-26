@@ -71,9 +71,15 @@ window.addEventListener('scroll', onScroll, { passive: true });
   const SHOW_AT_TOP = 90;   // inside the first screen the bar is always there
   const HIDE_AFTER = 8;     // px of sustained downward travel before it goes
   let lastY = window.scrollY, downTravel = 0, queued = false;
+  const heroEl = document.getElementById('hero');
   const update = () => {
     queued = false;
     const y = Math.max(0, window.scrollY);
+    /* Past the hero the bar sits over paper, where the dark glass pill reads
+       as grey. Switch it to the cream treatment once its bottom edge clears
+       the hero, and back the moment the hero is behind us again. */
+    const heroBottom = heroEl ? heroEl.offsetTop + heroEl.offsetHeight : innerHeight;
+    nav.classList.toggle('is-light', y + nav.offsetHeight > heroBottom);
     const dy = y - lastY;
     if (y <= SHOW_AT_TOP || dy < 0) {
       downTravel = 0;
@@ -244,179 +250,10 @@ function paintWeave() {
   ctx.fillRect(0, 0, w, h);
 }
 
-if (document.getElementById('rail')) {
-  /* ---------------- the rack ---------------- */
-  const SILKS = [
-    { key: 'magenta', name: 'Magenta shot', detail: 'Pure zari · temple border', a: '#b3236b', b: '#3f155e' },
-    { key: 'oxblood', name: 'Oxblood', detail: 'Half-fine zari · rudraksha border', a: '#8d1229', b: '#34070f' },
-    { key: 'peacock', name: 'Peacock', detail: 'Annam butta · gold selvedge', a: '#0f6474', b: '#072a35' },
-    { key: 'kumkum', name: 'Kumkum', detail: 'Korvai border · checks body', a: '#cf4a2b', b: '#5f160f' },
-    { key: 'indigo', name: 'Indigo', detail: 'Checked body · gold tissue pallu', a: '#2a3577', b: '#0d1230' },
-    { key: 'sandal', name: 'Sandal', detail: 'Tissue pallu · gold border', a: '#c2914f', b: '#60401f' },
-  ];
-
-  function paintCard(cv, silk) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const r = cv.getBoundingClientRect();
-    const w = Math.max(1, r.width), h = Math.max(1, r.height);
-    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    const ctx = cv.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    // ground
-    const g = ctx.createLinearGradient(0, 0, w, h);
-    g.addColorStop(0, silk.a);
-    g.addColorStop(0.5, silk.b);
-    g.addColorStop(1, silk.a);
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
-
-    // folds
-    const folds = 9;
-    for (let i = 0; i < folds; i++) {
-      const x = (i / folds) * w;
-      const fw = w / folds;
-      const fg = ctx.createLinearGradient(x, 0, x + fw, 0);
-      fg.addColorStop(0, 'rgba(0,0,0,0.30)');
-      fg.addColorStop(0.35, 'rgba(255,255,255,0.10)');
-      fg.addColorStop(0.6, 'rgba(255,255,255,0.02)');
-      fg.addColorStop(1, 'rgba(0,0,0,0.26)');
-      ctx.fillStyle = fg;
-      ctx.fillRect(x, 0, fw, h);
-    }
-
-    // butta
-    ctx.fillStyle = 'rgba(233, 199, 122, 0.85)';
-    const cols = 4, rows = 7;
-    for (let j = 0; j < rows; j++) {
-      for (let i = 0; i < cols; i++) {
-        const x = (i + 0.5 + (j % 2) * 0.5) * (w / cols);
-        const y = (j + 0.6) * (h / (rows + 1));
-        const s = Math.min(w, h) * 0.017;
-        ctx.beginPath();
-        ctx.moveTo(x, y - s * 1.5);
-        ctx.lineTo(x + s, y);
-        ctx.lineTo(x, y + s * 1.5);
-        ctx.lineTo(x - s, y);
-        ctx.closePath();
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(x, y, s * 0.35, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,246,220,0.9)';
-        ctx.fill();
-        ctx.fillStyle = 'rgba(233, 199, 122, 0.85)';
-      }
-    }
-
-    // zari border
-    const bh = h * 0.17;
-    const bg = ctx.createLinearGradient(0, h - bh, 0, h);
-    bg.addColorStop(0, '#8c6a26');
-    bg.addColorStop(0.25, '#d9b45f');
-    bg.addColorStop(0.55, '#f4e0a8');
-    bg.addColorStop(0.8, '#c79f47');
-    bg.addColorStop(1, '#7c5a1d');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, h - bh, w, bh);
-
-    // motifs in the border
-    ctx.strokeStyle = 'rgba(88, 60, 12, 0.55)';
-    ctx.lineWidth = Math.max(1, w * 0.006);
-    const ms = w * 0.13;
-    for (let x = ms * 0.4; x < w; x += ms) {
-      ctx.beginPath();
-      ctx.moveTo(x, h - bh * 0.18);
-      ctx.lineTo(x + ms * 0.34, h - bh * 0.72);
-      ctx.lineTo(x + ms * 0.68, h - bh * 0.18);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(x + ms * 0.34, h - bh * 0.84, ms * 0.06, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,250,235,0.9)';
-      ctx.fill();
-    }
-    // border rails
-    ctx.fillStyle = 'rgba(255,250,235,0.55)';
-    ctx.fillRect(0, h - bh + bh * 0.08, w, Math.max(1, h * 0.002));
-    ctx.fillRect(0, h - bh * 0.1, w, Math.max(1, h * 0.002));
-
-    // selvedges
-    const sg = ctx.createLinearGradient(0, 0, w * 0.06, 0);
-    sg.addColorStop(0, 'rgba(201,162,74,0.55)');
-    sg.addColorStop(1, 'rgba(201,162,74,0)');
-    ctx.fillStyle = sg;
-    ctx.fillRect(0, 0, w * 0.06, h);
-    ctx.save();
-    ctx.translate(w, 0);
-    ctx.scale(-1, 1);
-    ctx.fillStyle = sg;
-    ctx.fillRect(0, 0, w * 0.06, h);
-    ctx.restore();
-
-    // vignette
-    const vg = ctx.createRadialGradient(w * 0.5, h * 0.4, h * 0.2, w * 0.5, h * 0.5, h * 0.85);
-    vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, 'rgba(0,0,0,0.45)');
-    ctx.fillStyle = vg;
-    ctx.fillRect(0, 0, w, h);
-  }
-
-  const rail = $('#rail');
-  if (!rail) { /* the new rack section replaces the drawn rail */ }
-  SILKS.forEach((s) => {
-    const card = document.createElement('article');
-    card.className = 'card';
-    card.innerHTML = `
-      <div class="card-cloth"><canvas aria-label="${s.name} saree, drawn cloth"></canvas></div>
-      <div class="card-meta"><h3>${s.name}</h3><p>${s.detail}</p></div>`;
-    rail.appendChild(card);
-  });
-
-  function paintRack() {
-    $$('.card').forEach((card, i) => {
-      const cv = card.querySelector('canvas');
-      paintCard(cv, SILKS[i]);
-    });
-  }
-
-  /* drag the rail */
-  let dragging = false, startX = 0, startLeft = 0, moved = 0;
-  rail.addEventListener('pointerdown', (e) => {
-    dragging = true; moved = 0;
-    startX = e.clientX; startLeft = rail.scrollLeft;
-    rail.classList.add('is-dragging');
-    rail.setPointerCapture?.(e.pointerId);
-  });
-  rail.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    const dx = e.clientX - startX;
-    moved = Math.max(moved, Math.abs(dx));
-    rail.scrollLeft = startLeft - dx;
-  });
-  const endDrag = () => { dragging = false; rail.classList.remove('is-dragging'); };
-  rail.addEventListener('pointerup', endDrag);
-  rail.addEventListener('pointerleave', endDrag);
-  rail.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { rail.scrollBy({ left: 320, behavior: 'smooth' }); e.preventDefault(); }
-    if (e.key === 'ArrowLeft') { rail.scrollBy({ left: -320, behavior: 'smooth' }); e.preventDefault(); }
-  });
-
-  /* rail fades only where there is more to see */
-  const fadeL = $('.rail-fade-l');
-  const fadeR = $('.rail-fade-r');
-  function updateFades() {
-    const max = rail.scrollWidth - rail.clientWidth;
-    fadeL.style.opacity = rail.scrollLeft > 8 ? '1' : '0';
-    fadeR.style.opacity = rail.scrollLeft < max - 8 ? '1' : '0';
-  }
-  rail.addEventListener('scroll', updateFades, { passive: true });
-  window.addEventListener('resize', updateFades);
-
-}
 /* ---------------- boot ---------------- */
 function layout() {
   sizeWeave();
   paintWeave();
-  if (document.getElementById('rail')) { paintRack(); updateFades(); }
 }
 window.addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(layout, 160); });
 window.addEventListener('load', layout);
