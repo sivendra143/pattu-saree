@@ -37,6 +37,9 @@
   --gold: #e2b65c;         /* light gold, stated */
   --gold-deep: #b8862f;    /* old gold, stated */
   --ticker-ink: #ddccb8;   /* text on the ticker (measured) */
+
+  /* the ribbon band: 5% of viewport height, the aruvi reference measures 54px of 1080 */
+  --ticker-h: clamp(40px, 5svh, 64px);
   --glass: rgba(43, 13, 21, 0.55);      /* nav pill over a photo (measured) */
   --glass-line: rgba(226, 182, 92, 0.38);
   /* "a shine that runs from red to gold": their endpoints, my measured mid-stop */

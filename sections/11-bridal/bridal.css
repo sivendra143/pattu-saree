@@ -3,7 +3,7 @@
    downward-curving fan: the centre card raised and largest with a gold edge, the
    outer cards shorter, lower and rotated away. Caption sits under the centre
    card. One full screen at desktop. */
-.bridal{--ticker-h:61px;--pad:clamp(20px,3.05vw,58px);--ch:clamp(240px,47vh,470px)}
+.bridal{--pad:clamp(20px,3.05vw,58px);--ch:clamp(240px,47vh,470px)}
 
 .bridal{position:relative;height:100vh;min-height:660px;overflow:hidden;background:var(--paper);color:var(--ink);
   display:flex;flex-direction:column;justify-content:center;
@@ -66,7 +66,7 @@
 
 /* ---------- phone: three cards, no horizontal overflow ---------- */
 @media (max-width:900px){
-  .bridal{--ticker-h:44px;--ch:clamp(236px,64vw,320px)}
+  .bridal{--ch:clamp(236px,64vw,320px)}
   /* one full phone screen, like every other section: the ticker sits on the
      bottom edge, so the next section starts exactly where this one ends */
   .bridal{height:100svh;min-height:600px;padding:26px 0 calc(var(--ticker-h) + 10px)}

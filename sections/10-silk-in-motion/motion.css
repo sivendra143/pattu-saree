@@ -1,6 +1,6 @@
 
 /* Silk in motion. Reference: aruvi/screenshots/10-silk-in-motion.jpg (1920x1080) */
-.motion{--ticker-h:61px;--pad:40px}
+.motion{--pad:40px}
 
 .motion{position:relative;height:100vh;overflow:hidden;background:var(--paper)}
 
@@ -52,7 +52,7 @@
 @media (prefers-reduced-motion:reduce){.motion .ticker__track{animation:none}}
 
 @media (max-width:900px){
-  .motion{--ticker-h:44px;--pad:20px}
+  .motion{--pad:20px}
   .motion{height:auto}
   .motion__head{position:static;grid-template-columns:1fr;gap:18px;padding:26px var(--pad) 0}
   .motion__aside{justify-items:start;text-align:left;gap:16px}

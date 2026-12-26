@@ -1,6 +1,6 @@
 
 /* Try the Look. Reference: aruvi/screenshots/04-try-the-look.jpg (1920x1080) */
-.look{--ticker-h:61px;--pad:61px}
+.look{--pad:61px}
 
 .look{position:relative;height:100vh;overflow:hidden;background:var(--paper)}
 
@@ -58,7 +58,7 @@
 @media (prefers-reduced-motion:reduce){.look .ticker__track{animation:none}}
 
 @media (max-width:900px){
-  .look{--ticker-h:44px;--pad:20px}
+  .look{--pad:20px}
   .look{height:auto}
   .look__head{position:static;padding:26px var(--pad) 0}
   .look__stage{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:46vh;margin-top:10px}

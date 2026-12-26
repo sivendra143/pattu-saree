@@ -1,6 +1,6 @@
 
 /* The Rack. Reference: aruvi/screenshots/08-the-rack.jpg (1920x1080) */
-.rack{--ticker-h:57px;--rod-y:21.1%;--cloth-h:52vh}
+.rack{--rod-y:21.1%;--cloth-h:52vh}
 
 .rack{position:relative;height:100svh;overflow:hidden;background:var(--paper)}
 
@@ -72,7 +72,7 @@
 @media (prefers-reduced-motion:reduce){.rack .ticker__track{animation:none}}
 
 @media (max-width:760px){
-  .rack{--ticker-h:44px;--cloth-h:52vh;--rod-y:23%}
+  .rack{--cloth-h:52vh;--rod-y:23%}
   .rack__head{top:26px;justify-items:start;text-align:left}
   .rack__h2{font-size:clamp(30px,8.6vw,40px)}
   .rack__row{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:2px;height:auto}
