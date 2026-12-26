@@ -65,14 +65,24 @@ window.addEventListener('scroll', onScroll, { passive: true });
   menu.addEventListener('click', () => menuOpen(menu.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('keydown', event => { if (event.key === 'Escape') { menuOpen(false); menu.focus(); } });
   links.forEach(link => link.addEventListener('click', () => menuOpen(false)));
-  let previous = window.scrollY, queued = false;
+  /* The bar hides on the way down and returns the moment the page moves up.
+     Downward travel has to add up before it hides, so a trackpad's one-pixel
+     wobble cannot flicker it; upward travel of a single pixel brings it back. */
+  const SHOW_AT_TOP = 90;   // inside the first screen the bar is always there
+  const HIDE_AFTER = 8;     // px of sustained downward travel before it goes
+  let lastY = window.scrollY, downTravel = 0, queued = false;
   const update = () => {
     queued = false;
-    const y = window.scrollY;
-    if (y < 120 || Math.abs(y - previous) > 5) {
-      nav.classList.toggle('nav-away', y > 120 && y > previous);
-      previous = y;
+    const y = Math.max(0, window.scrollY);
+    const dy = y - lastY;
+    if (y <= SHOW_AT_TOP || dy < 0) {
+      downTravel = 0;
+      nav.classList.remove('nav-away');
+    } else if (dy > 0) {
+      downTravel += dy;
+      if (downTravel >= HIDE_AFTER) nav.classList.add('nav-away');
     }
+    lastY = y;
     nav.style.setProperty('--page-progress', `${100 * y / Math.max(1, document.documentElement.scrollHeight - innerHeight)}%`);
     let current = 0, closest = -Infinity;
     targets.forEach((target, i) => {
