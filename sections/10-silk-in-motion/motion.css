@@ -59,5 +59,8 @@
   .motion__row{position:relative;height:auto;display:flex;gap:14px;overflow-x:auto;padding:26px var(--pad) 74px;scroll-snap-type:x mandatory;scrollbar-width:none}
   .motion__row::-webkit-scrollbar{display:none}
   .reel{position:relative;top:auto;left:auto;flex:0 0 62%;width:auto;height:56vh;transform:none;scroll-snap-align:center}
-  .motion .ticker{position:relative}
+  /* the ribbon stays absolute at the section's bottom edge, as it is in every
+     other section; the row's 74px bottom padding already clears it, so it never
+     sits over a reel card. Relative put it after the content and left a strip of
+     paper below it (66px at 390x844, 20px at 360x740) before the next section. */
 }
