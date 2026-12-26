@@ -5,6 +5,11 @@
    at your own shop photograph (a portrait or 2:3 frame works best), and set
    `position` / `positionPhone` to the point you want kept in frame. Nothing
    else in the build needs to change.
+
+   When you swap it, swap assets/social-card.jpg in the same commit: it is a
+   1200x630 crop of this same photograph, and the og:image and twitter:image
+   tags in index.html point at it. A shared link keeps showing the old frame
+   until both move together.
 --------------------------------------------------------------------------- */
 
 export const HERO = {
