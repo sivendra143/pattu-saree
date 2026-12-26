@@ -495,6 +495,30 @@ a { color: inherit; text-decoration: none; }
 
   .look__pager { padding: 4px 0 6px; }
 }
+
+/* Short phones: at 360x740 the panel's content is 794px tall in a 740px screen,
+   which pushed the ribbon off the bottom and cut the styling-preview row. The
+   grid row floor, the gaps and the paddings give back 58px here and nothing
+   else changes: no type size moves and every row keeps a 44px thumbnail, so the
+   tap target stays well above 40. At 390x844 and up this block does not apply. */
+@media (max-width: 600px) and (min-height: 700px) and (max-height: 819px) {
+  .look { grid-template-rows: auto minmax(90px, 1fr) auto auto auto; }
+  .look__head { padding-top: 72px; }
+  .look__side { padding-top: 6px; }
+  .look__panel-head { margin-bottom: 10px; }
+  .look__list { gap: 8px 16px; }
+  .look__buy { margin-top: 10px; padding-top: 2px; padding-bottom: 6px; }
+  .look__pager { padding: 2px 0 4px; }
+}
+
+/* Shorter still (700 to 729px tall): the compressed panel needs 730px, so the
+   figure's floor gives back another 30 and the row gap another 4. Type and row
+   targets are untouched; this is the last of the give before the layout would
+   have to stop being one screen. */
+@media (max-width: 600px) and (min-height: 700px) and (max-height: 729px) {
+  .look { grid-template-rows: auto minmax(60px, 1fr) auto auto auto; }
+  .look__list { gap: 6px 16px; }
+}
 /* Desktop coordinates follow the full-width archive reference. */
 .arch-defs { position: absolute; pointer-events: none; }
 .moods { padding: clamp(55px,4.2vw,81px) 0 clamp(24px,2vw,38px); }
