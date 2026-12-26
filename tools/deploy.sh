@@ -14,10 +14,11 @@ set -euo pipefail
 msg=$1; shift
 cd "$(dirname "$0")/.."
 TOKEN=$(cat ~/.vault/github-token-2ddc96/password)
-GIT="git -c user.email=build@instinct.local -c user.name=PATTU build"
+export GIT_AUTHOR_NAME="PATTU build" GIT_COMMITTER_NAME="PATTU build"
+export GIT_AUTHOR_EMAIL=build@instinct.local GIT_COMMITTER_EMAIL=build@instinct.local
 
 git add -- "$@"
-$GIT commit -q -m "$msg"
+git commit -q -m "$msg"
 CONTENT=$(git rev-parse --short HEAD)
 
 python3 - "$CONTENT" <<'PY'
@@ -35,16 +36,16 @@ print('stamped', h)
 PY
 
 git add index.html
-$GIT commit -q -m "Build stamp: $CONTENT"
+git commit -q -m "Build stamp: $CONTENT"
 git push "https://x-access-token:${TOKEN}@github.com/sivendra143/pattu-saree.git" main
 
-for i in $(seq 1 15); do
+for i in $(seq 1 10); do
   if curl -fsS "https://sivendra143.github.io/pattu-saree/?cb=$RANDOM$i" \
      | grep -q "name=\"build\" content=\"$CONTENT\""; then
     echo "live: content $CONTENT, head $(git rev-parse --short HEAD)"
     exit 0
   fi
-  sleep 8
+  sleep 6
 done
 echo "Pages did not serve build $CONTENT within two minutes" >&2
 exit 1
