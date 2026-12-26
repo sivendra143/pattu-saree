@@ -39,9 +39,11 @@ git add index.html
 git commit -q -m "Build stamp: $CONTENT"
 git push "https://x-access-token:${TOKEN}@github.com/sivendra143/pattu-saree.git" main
 
+# write the page to a file rather than piping into grep -q: grep exits on the
+# match, curl dies of a broken pipe, and pipefail then reports a false failure
 for i in $(seq 1 10); do
-  if curl -fsS "https://sivendra143.github.io/pattu-saree/?cb=$RANDOM$i" \
-     | grep -q "name=\"build\" content=\"$CONTENT\""; then
+  curl -fsS "https://sivendra143.github.io/pattu-saree/?cb=$RANDOM$i" -o /tmp/pattu-deploy.html || true
+  if grep -q "name=\"build\" content=\"$CONTENT\"" /tmp/pattu-deploy.html 2>/dev/null; then
     echo "live: content $CONTENT, head $(git rev-parse --short HEAD)"
     exit 0
   fi
